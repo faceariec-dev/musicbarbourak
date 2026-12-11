@@ -587,7 +587,7 @@
 .wrc__poradatele > span { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
 .wrc__partner img { display: block; height: 44px; width: auto; }
 .wrc__partner--svetle { background: #fff; border-radius: 8px; padding: 4px 10px; }
-.wrc__partner--svetle img { height: 52px; }
+.wrc__partner--svetle img { height: 64px; }
 .wrc__program { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 14px; padding: 26px 28px; backdrop-filter: blur(4px); }
 .wrc__program h3 { margin: 0 0 12px; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #9fd3ff; }
 .wrc__mc { list-style: none; margin: 0; padding: 0; }
@@ -604,4 +604,6 @@
   .wrc__fakta { grid-template-columns: 1fr 1fr; }
   .wrc__fakta li:last-child { grid-column: 1 / -1; }
   .wrc__program { padding: 20px; }
+  .wrc__partner img { height: 34px; }
+  .wrc__partner--svetle img { height: 52px; }
 }
