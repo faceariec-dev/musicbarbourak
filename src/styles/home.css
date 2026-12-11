@@ -98,9 +98,10 @@
   color: #fff;
   /* Úvod vyplní celé okno (bez lišty a menu), dole ale vykoukne pruh a kousek další sekce,
      aby bylo vidět, že stránka pokračuje. */
+  --hero-nad: 101px; /* horní lišta + menu */
   --hero-nahled: 110px;
-  min-height: calc(100vh - var(--header-height) - 34px - var(--hero-nahled));
-  min-height: calc(100svh - var(--header-height) - 34px - var(--hero-nahled));
+  min-height: calc(100vh - var(--hero-nad) - var(--hero-nahled));
+  min-height: calc(100svh - var(--hero-nad) - var(--hero-nahled));
   display: flex;
   align-items: flex-end;
 }
@@ -128,14 +129,15 @@
   grid-template-columns: 1.3fr 1fr;
   gap: 40px;
   align-items: end;
-  padding-block: 96px 80px;
+  /* odsazení i písmo se řídí výškou okna, aby se úvod vešel i na nižší notebooky */
+  padding-block: clamp(20px, 4vh, 56px) clamp(56px, 9vh, 80px);
 }
 .eyebrow--light { color: #ffb08f; }
 .h-hero__title {
   font-family: var(--font-display);
   font-weight: 400;
   text-transform: uppercase;
-  font-size: clamp(56px, 10vw, 140px);
+  font-size: clamp(44px, min(8.5vw, 10.5vh), 140px);
   line-height: 1.26;
   padding-top: .1em;
   margin: 0;
@@ -143,9 +145,9 @@
 }
 .h-hero__title span { display: block; color: #fff; }
 .h-hero__title em { display: block; font-style: normal; color: var(--color-orange); }
-.h-hero__lead { font-size: clamp(16px, 1.6vw, 19px); line-height: 1.55; color: rgba(255, 255, 255, .85); max-width: 46ch; margin: 22px 0 0; }
-.h-hero__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-.h-hero__today { margin: 20px 0 0; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .75); }
+.h-hero__lead { font-size: clamp(15px, min(1.6vw, 2.3vh), 19px); line-height: 1.55; color: rgba(255, 255, 255, .85); max-width: 46ch; margin: clamp(10px, 2vh, 22px) 0 0; }
+.h-hero__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: clamp(14px, 3vh, 30px); }
+.h-hero__today { margin: clamp(8px, 1.5vh, 20px) 0 0; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .75); }
 .h-hero__today strong { color: #fff; }
 .h-hero__today .is-open { color: #7be39a; }
 .h-hero__photos { position: relative; height: 440px; }
@@ -325,9 +327,9 @@
 }
 @media (max-width: 700px) {
   .infobar__inner { font-size: 12px; }
-  .h-hero { --hero-nahled: 90px; }
+  .h-hero { --hero-nad: 115px; --hero-nahled: 80px; }
   .h-hero__dolu { display: none; }
-  .h-hero__inner { padding-block: 72px 48px; }
+  .h-hero__inner { padding-block: 20px 28px; }
   .h-hero__actions .btn { flex: 1 1 100%; }
   .menu-preview { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr; }
@@ -534,3 +536,9 @@
 @media (max-width: 560px) {
   .kviz-prihlaska { flex-direction: column; align-items: flex-start; }
 }
+
+/* Úvod: karty akcí se zmenšují podle výšky okna */
+.h-hero .eyebrow { margin-bottom: clamp(6px, 1.2vh, 14px); }
+.hero-news { gap: clamp(8px, 1.5vh, 14px); }
+.hero-news__title { font-size: clamp(22px, 3.6vh, 32px); }
+.hero-news__img { width: clamp(64px, 10vh, 96px); height: clamp(80px, 12.5vh, 120px); }
