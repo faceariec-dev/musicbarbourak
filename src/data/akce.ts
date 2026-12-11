@@ -39,6 +39,7 @@ export interface Termin {
   vstupne?: string; // např. '200 Kč' nebo 'zdarma'
   odkaz?: string; // přihláška, vstupenky…
   odkazText?: string; // text tlačítka, výchozí „Více informací“
+  promo?: string; // kotva velkého promo bloku (např. '#winter-rum-club'), kam vede karta v úvodu
   naUvod?: boolean; // kvízový speciál ukázat i v úvodu webu (jinak jen v sekci Chytrý kvíz)
   qr?: string; // QR kód (např. na vstupenky), soubor v public/qr/, zapisuje se 'qr/nazev.svg' – ukáže se u velké karty v Programu
   archiv?: boolean; // koncert: tlačítko Rezervovat stůl a po skončení přesunout do archivu „Už u nás hráli“ (koncerty); bez toho akce po skončení zmizí
@@ -70,6 +71,7 @@ export const terminy: Termin[] = [
     odkaz: 'https://www.alkoholog.cz/winter-rum-club-2027/',
     odkazText: 'Koupit vstupenku',
     qr: 'qr/winter-rum-club.svg',
+    promo: '#winter-rum-club',
   },
   {
     date: '2026-11-25',
