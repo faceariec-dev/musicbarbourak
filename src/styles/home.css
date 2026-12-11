@@ -99,7 +99,7 @@
   /* Úvod vyplní celé okno (bez lišty a menu), dole ale vykoukne pruh a kousek další sekce,
      aby bylo vidět, že stránka pokračuje. */
   --hero-nad: 101px; /* horní lišta + menu */
-  --hero-nahled: 110px;
+  --hero-nahled: 61px; /* oranžový pruh sedí přesně na spodním okraji okna */
   min-height: calc(100vh - var(--hero-nad) - var(--hero-nahled));
   min-height: calc(100svh - var(--hero-nad) - var(--hero-nahled));
   display: flex;
@@ -327,7 +327,7 @@
 }
 @media (max-width: 700px) {
   .infobar__inner { font-size: 12px; }
-  .h-hero { --hero-nad: 115px; --hero-nahled: 80px; }
+  .h-hero { --hero-nad: 115px; --hero-nahled: 55px; }
   .h-hero__dolu { display: none; }
   .h-hero__inner { padding-block: 20px 28px; }
   .h-hero__actions .btn { flex: 1 1 100%; }
