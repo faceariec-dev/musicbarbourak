@@ -23,6 +23,7 @@ import kvizRetro from '../assets/akce/kviz-retro-2026-10.jpg';
 import kvizCestovatelsky from '../assets/akce/kviz-cestovatelsky-2026-04-19.jpg';
 import kvizHerni from '../assets/akce/kviz-herni-2026-03-29.jpg';
 import bluesrock from '../assets/akce/bluesrock-cannonade-2026-04-10.jpg';
+import winterRumClub from '../assets/akce/winter-rum-club-2027-03-13.jpg';
 
 export type Color = 'orange' | 'pink' | 'violet' | 'yellow' | 'wine';
 
@@ -57,6 +58,19 @@ export interface Pravidelna {
 }
 
 export const terminy: Termin[] = [
+  {
+    date: '2027-03-13',
+    time: '14:00',
+    title: 'Winter Rum Club 2027',
+    desc: '2. ročník zimního komunitního rumového festivalu (RumRock.cz a Alkoholog.cz). Desítky výběrových rumů, vystavovatelé, master classy s raritními lahvemi a welcome drink v ceně. Do 22:00. Vstupenky online nebo na baru.',
+    tag: 'FESTIVAL',
+    color: 'wine',
+    vstupne: '390 Kč',
+    plakat: winterRumClub,
+    odkaz: 'https://www.alkoholog.cz/winter-rum-club-2027/',
+    odkazText: 'Koupit vstupenku',
+    qr: 'qr/winter-rum-club.svg',
+  },
   {
     date: '2026-11-25',
     title: 'Chytrý kvíz: Marvel speciál',
