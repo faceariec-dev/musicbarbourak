@@ -3,7 +3,7 @@
 // `do` = poslední den, kdy se novinka ukazuje (potom sama zmizí). `od` = první den.
 // Fotku dejte do src/assets/novinky/ (ideálně čtverec).
 // Reklamy dodavatelů a krátké akce (2+1, „v pátek za 39 Kč“) patří jen na sociální sítě.
-import sartiSpritz from '../assets/novinky/sarti-spritz.jpg';
+import spritzFoto from '../assets/novinky/sarti-spritz.jpg';
 
 export interface Novinka {
   nazev: string;
@@ -16,12 +16,11 @@ export interface Novinka {
 
 export const novinky: Novinka[] = [
   {
-    nazev: 'Sarti Spritz',
-    popis: 'Sarti Rosa, prosecco, soda a plátek limetky. Exotický a osvěžující.',
-    cena: 135,
-    foto: sartiSpritz,
-    od: '2026-11-22',
-    do: '2026-12-31',
+    nazev: 'Spritz menu',
+    popis: 'Aperol, Limoncello nebo Sarti Spritz za 135 Kč a Fernet Spritz za 95 Kč. Prosecco, led a soda, vyberte si svůj.',
+    foto: spritzFoto,
+    od: '2026-12-11',
+    do: '2027-01-31',
   },
 ];
 

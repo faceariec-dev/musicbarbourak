@@ -21,7 +21,5 @@ export const prostory: Prostor[] = [
   { title: "TOM'S Pizza", desc: 'Poctivé pizzy z pece!', icon: '🍕', bg: '#8a3a1f', photo: 'pizza', size: 'siroka' },
 ];
 
-export const sluzby = [
-  { title: 'PPL Parcelshop', desc: 'Rychle a pohodlně u nás.', icon: '📮' },
-  { title: 'DPD AlzaBox', desc: 'Vyzvedněte kdykoliv (7:00–22:00).', icon: '📦' },
-];
+// Služby navíc v kontaktech (dřív výdejní místa PPL a DPD AlzaBox, už nejsou). Prázdný seznam se nezobrazí.
+export const sluzby: { title: string; desc: string; icon: string }[] = [];

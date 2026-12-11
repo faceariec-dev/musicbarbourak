@@ -30,8 +30,8 @@ export const napoje: Category[] = [
       { name: "Krušovice Bohém", volume: "0,5 l", price: 53 },
       { name: "Pivní speciál", volume: "0,4 l", price: 53 },
       { name: "Strongbow Cider", volume: "0,4 l", price: 53 },
-      { name: "Zlatopramen Radler nealko", volume: "0,5 l", price: 49 },
-      { name: "Zlatopramen Radler nealko", volume: "0,3 l", price: 39 },
+      { name: "Zlatopramen Radler Grep nealko", volume: "0,5 l", price: 49 },
+      { name: "Zlatopramen Radler Grep nealko", volume: "0,3 l", price: 39 },
     ],
   },
   {
@@ -53,7 +53,7 @@ export const napoje: Category[] = [
       { name: "Blue Bitch", price: 75 },
       { name: "Blue Lagoon", price: 115 },
       { name: "B52", price: 95 },
-      { name: "Bourák", price: 55 },
+      { name: "Bourák", price: 55, note: "Signature drink" },
       { name: "Captain Morgan & Cola", price: 95 },
       { name: "Cuba Libre", price: 115 },
       { name: "Caipirinha", price: 95 },
@@ -81,7 +81,7 @@ export const napoje: Category[] = [
       { name: "White Russian", price: 90 },
       { name: "Aperol Spritz", price: 135 },
       { name: "Limoncello Spritz", price: 135 },
-      { name: "Sarti Spritz", price: 135, note: "Novinka" },
+      { name: "Sarti Spritz", price: 135 },
     ],
   },
   {
@@ -308,13 +308,16 @@ type Odkaz = [kategorie: string, nazev: string, objem?: string, naWebu?: string]
 // Pořadí skupin = pořadí na webu; prvních `doporucujemeVlevo` skupin je v levém sloupci.
 const vyber: { title: string; polozky: Odkaz[] }[] = [
   {
+    // Nejobjednávanější drinky a dražší speciality. Bourák (signature drink) vždy první.
     title: 'Míchané drinky',
     polozky: [
-      ['michane', 'Sarti Spritz'],
+      ['michane', 'Bourák'],
       ['michane', 'Aperol Spritz'],
       ['michane', 'Mojito'],
-      ['michane', 'Cuba Libre'],
-      ['michane', 'Gin & Tonic'],
+      ['michane', 'Long Island Iced Tea'],
+      ['michane', 'Piña Colada Kraken'],
+      ['michane', 'Fruit Margarita Frozen'],
+      ['michane', 'Vesper'],
     ],
   },
   {
@@ -322,7 +325,7 @@ const vyber: { title: string; polozky: Odkaz[] }[] = [
     polozky: [
       ['cepovane-pivo', 'Krušovice Bohém', '0,5 l'],
       ['cepovane-pivo', 'Pivní speciál'],
-      ['cepovane-pivo', 'Zlatopramen Radler nealko', '0,5 l', 'Radler nealko'],
+      ['cepovane-pivo', 'Zlatopramen Radler Grep nealko', '0,5 l', 'Radler grep nealko'],
     ],
   },
   {
@@ -330,17 +333,6 @@ const vyber: { title: string; polozky: Odkaz[] }[] = [
     polozky: [
       ['vino', 'Rozlévané bílé víno (dle nabídky)', undefined, 'Bílé víno'],
       ['vino', 'Rozlévané červené víno (dle nabídky)', undefined, 'Červené víno'],
-    ],
-  },
-  {
-    title: 'Prémiové rumy',
-    polozky: [
-      ['rum', 'Ron Zacapa 23 Centenario', undefined, 'Ron Zacapa 23'],
-      ['rum', 'Santiago de Cuba Extra Añejo 11 yo', undefined, 'Santiago de Cuba 11 yo'],
-      ['rum', 'Don Papa'],
-      ['rum', 'Flor de Caña Centenario 12 yo', undefined, 'Flor de Caña 12 yo'],
-      ['rum', 'Ron Abuelo Añejo 12 Años', undefined, 'Ron Abuelo 12 Años'],
-      ['rum', 'Legendario Elixir de Cuba 7 yo', undefined, 'Legendario 7 yo'],
     ],
   },
   {
@@ -354,7 +346,9 @@ const vyber: { title: string; polozky: Odkaz[] }[] = [
   },
 ];
 
-export const doporucujemeVlevo = 3;
+export const doporucujemeVlevo = 2;
+
+// Prémiové rumy jsou v sekci Rum týdne (src/data/rum-tydne.ts).
 
 export const doporucujeme = vyber
   .map((sk) => ({

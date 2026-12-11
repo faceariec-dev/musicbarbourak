@@ -38,6 +38,8 @@ export interface Termin {
   vstupne?: string; // např. '200 Kč' nebo 'zdarma'
   odkaz?: string; // přihláška, vstupenky…
   odkazText?: string; // text tlačítka, výchozí „Více informací“
+  naUvod?: boolean; // kvízový speciál ukázat i v úvodu webu (jinak jen v sekci Chytrý kvíz)
+  qr?: string; // QR kód (např. na vstupenky), soubor v public/qr/, zapisuje se 'qr/nazev.svg' – ukáže se u velké karty v Programu
   archiv?: boolean; // koncert: tlačítko Rezervovat stůl a po skončení přesunout do archivu „Už u nás hráli“ (koncerty); bez toho akce po skončení zmizí
 }
 
@@ -84,6 +86,7 @@ export const terminy: Termin[] = [
     plakat: kvizPohadkovy,
     odkaz: 'https://chytrykviz.cz/rezervace/77758',
     odkazText: 'Přihlásit tým',
+    naUvod: true,
   },
   {
     date: '2026-11-21',

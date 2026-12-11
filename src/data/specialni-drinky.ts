@@ -1,4 +1,6 @@
-// Koktejlový lístek (stránka /specialni-drinky/).
+// Koktejlový lístek (stránka /specialni-drinky/ – zatím skrytá: soubor src/pages/_specialni-drinky.astro,
+// podtržítko na začátku ho vyřadí z webu; pro zveřejnění ho přejmenujte zpět a vraťte odkazy v Header/Footer).
+// `signature` (Bourák) se ukazuje na úvodní stránce.
 // Fotky jsou v src/assets/drinks/. Drink bez fotky se zobrazí jako řádek lístku,
 // drink s `doporucujeme: true` (a fotkou) jako velká karta nahoře.
 // Názvy a ceny odpovídají nápojovému lístku (src/data/napoje.ts) – při změně ceny upravte obojí.
@@ -39,11 +41,12 @@ export interface Drink {
 }
 
 export const signature = {
-  name: 'Bouráček',
+  name: 'Bourák',
   img: bouracek,
   foto: shotyFoto, // skutečná fotka z baru
-  tagline: 'Drink, který jinde nedostanete',
-  price: 115,
+  tagline: 'Signature drink podniku',
+  popis: 'Náš vlastní drink, který jinde nedostanete. Nejlíp chutná po tácech s celou partou.',
+  price: 55, // stejná cena jako v lístku (napoje.ts, Míchané nápoje)
 };
 
 export const drinky: Drink[] = [

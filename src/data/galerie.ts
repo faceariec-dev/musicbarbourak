@@ -12,7 +12,7 @@ import krusovice from '../assets/foto/krusovice-na-jedno.jpg';
 export const galerie: { foto: ImageMetadata; alt: string; popisek: string; pomer?: string }[] = [
   { foto: kviz, alt: 'Soutěžící při Chytrém kvízu', popisek: 'Úterý = přemýšlení', pomer: '4 / 5' },
   { foto: vitezove, alt: 'Vítězné týmy kvízu', popisek: 'Vítězové kvízu 🏆', pomer: '4 / 3' },
-  { foto: shoty, alt: 'Tác Bouráčků', popisek: 'Tác Bouráčků, prosím!', pomer: '1' },
+  { foto: shoty, alt: 'Tác Bouráků', popisek: 'Tác Bouráků, prosím!', pomer: '1' },
   { foto: bar, alt: 'Hosté u baru', popisek: 'U baru se nestojí sám', pomer: '4 / 5' },
   { foto: plakat, alt: 'Plakát Chytrého kvízu', popisek: 'Error All Stars', pomer: '4 / 5' },
   { foto: detskyDen, alt: 'Dětský den v Bouráku: téměř 300 zmrzlin a přes 100 dárečků', popisek: 'Dětský den se vydařil!', pomer: '4 / 5' },

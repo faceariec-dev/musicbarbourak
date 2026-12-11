@@ -17,7 +17,10 @@ npm run preview    # náhled sestaveného webu
 |---|---|
 | **Nápojový lístek** (kategorie, položky, ceny) a jídelní lístek | `src/data/napoje.ts` – úvod ukáže prvních 5 položek z každé kategorie, celý lístek je na `/napojovy-listek/`. Jídelní lístek (`jidlo`) se zobrazí, jakmile do něj přibude první kategorie. |
 | **Akce** | `src/data/akce.ts` – `terminy` jsou akce s datem (po skončení samy zmizí), `pravidelne` je kvíz, disco apod. |
-| **Speciální drinky** | `src/data/specialni-drinky.ts`, fotky v `src/assets/drinks/` |
+| **Bourák (signature drink)** | `signature` v `src/data/specialni-drinky.ts` (cena i v lístku `napoje.ts`) |
+| **Koktejlový lístek** | zatím skrytý: stránka je `src/pages/_specialni-drinky.astro` (podtržítko ji vyřadí z webu). Pro zveřejnění přejmenovat zpět na `specialni-drinky.astro` a vrátit odkazy v `Header.astro`, `Footer.astro` a `napojovy-listek.astro`. Data v `src/data/specialni-drinky.ts`, fotky v `src/assets/drinks/` |
+| **Rum týdne** | `src/data/rum-tydne.ts` – řádek s názvem rumu (podle lístku), akční cenou a daty `od`/`do`; seznam speciálních rumů tamtéž |
+| **QR kódy** | SVG soubory v `public/qr/` (přihláška na Chytrý kvíz, u akce pole `qr: 'qr/nazev.svg'`). Nový QR kód: libovolný generátor, uložit jako SVG nebo PNG do `public/qr/` |
 | **Kontakty, otevírací doba, Facebook/Instagram** | `src/data/site.ts` |
 | **PDF ke stažení** | soubor do `public/pdf/`, řádek do `downloads` v `src/data/site.ts` – odkaz se objeví v kontaktech, v patičce a u lístku |
 | **Prostory a služby** | `src/data/prostory.ts` |

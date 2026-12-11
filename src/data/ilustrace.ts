@@ -23,7 +23,7 @@ export const vecery: { title: string; kdy: string; text: string; foto: ImageMeta
 
 // Bohatý bar: tři hlavní důvody, proč k nám zajít na drink.
 export const bar: { title: string; text: string; foto: ImageMetadata }[] = [
-  { title: 'Krušovice na čepu', text: 'Točíme Krušovice a k tomu radler grep & pomelo.', foto: pivo },
+  { title: 'Bohém na čepu', text: 'Točíme Krušovice Bohém a k tomu radler grep.', foto: pivo },
   { title: 'Prémiové značky', text: 'Rumy, whisky, giny, tequily. Plná police a pořád je z čeho vybírat.', foto: premiove },
-  { title: 'Koktejly a Bouráček', text: 'Klasiky, sezónní speciály a náš Bouráček, který jinde nedostanete.', foto: rum },
+  { title: 'Drinky a Bourák', text: 'Spritz menu, klasiky a náš signature drink Bourák, který jinde nedostanete.', foto: rum },
 ];
