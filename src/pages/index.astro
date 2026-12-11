@@ -62,6 +62,13 @@ const kazdyTyden = pravidelne.filter((a) => a.dny);
 const den = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('cs-CZ', { weekday: 'short' });
 const mesic = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('cs-CZ', { month: 'short' });
 
+// Rum týdne: všechny akční rumy jsou ve stránce připravené, skript ukáže ten, který právě platí
+const rumTed = aktualniRum(today);
+const rumyListek = napoje.find((c) => c.id === 'rum')?.items ?? [];
+const rumAkce = rumTydne
+  .filter((r) => !r.do || r.do >= today)
+  .map((r) => { const v = rumyListek.find((i) => i.name === r.nazev); return { ...r, bezneCena: v?.price, objem: v?.volume }; });
+
 const ticker = [
   ...novinkyTed.map((n) => `Novinka: ${n.nazev}`),
   `${signature.name} · signature drink · ${kc(signature.price)}`,
@@ -74,13 +81,6 @@ const ticker = [
   'Beer pong · šipky · deskovky',
   "TOM'S Pizza",
 ].filter((t, i, all) => all.indexOf(t) === i)
-
-// Rum týdne: všechny akční rumy jsou ve stránce připravené, skript ukáže ten, který právě platí
-const rumTed = aktualniRum(today);
-const rumyListek = napoje.find((c) => c.id === 'rum')?.items ?? [];
-const rumAkce = rumTydne
-  .filter((r) => !r.do || r.do >= today)
-  .map((r) => { const v = rumyListek.find((i) => i.name === r.nazev); return { ...r, bezneCena: v?.price, objem: v?.volume }; });
 
 const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'Soukromá párty', 'Jiné'];
 ---
