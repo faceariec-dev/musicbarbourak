@@ -306,6 +306,7 @@ export const napoje: Category[] = [
 type Odkaz = [kategorie: string, nazev: string, objem?: string, naWebu?: string];
 
 // Pořadí skupin = pořadí na webu; prvních `doporucujemeVlevo` skupin je v levém sloupci.
+// Oba sloupce ať mají zhruba stejně řádků (nadpis skupiny = 1 řádek), jinak vpravo zůstane mezera.
 const vyber: { title: string; polozky: Odkaz[] }[] = [
   {
     // Nejobjednávanější drinky a dražší speciality. Bourák (signature drink) vždy první.
@@ -333,6 +334,14 @@ const vyber: { title: string; polozky: Odkaz[] }[] = [
     polozky: [
       ['vino', 'Rozlévané bílé víno (dle nabídky)', undefined, 'Bílé víno'],
       ['vino', 'Rozlévané červené víno (dle nabídky)', undefined, 'Červené víno'],
+    ],
+  },
+  {
+    title: 'Na shot',
+    polozky: [
+      ['michane', 'B52'],
+      ['michane', 'JägerBomba'],
+      ['michane', 'Kozičky'],
     ],
   },
   {

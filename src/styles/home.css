@@ -319,7 +319,6 @@
 
 /* ---------- Responzivita ---------- */
 @media (max-width: 1100px) {
-  .h-hero__inner { grid-template-columns: 1fr; }
   .h-hero__photos { display: none; }
   .h-split, .drinks-split, .kontakt { grid-template-columns: 1fr; }
   .h-split--reverse .h-split__media { order: 0; }
@@ -542,3 +541,69 @@
 .hero-news { gap: clamp(8px, 1.5vh, 14px); }
 .hero-news__title { font-size: clamp(22px, 3.6vh, 32px); }
 .hero-news__img { width: clamp(64px, 10vh, 96px); height: clamp(80px, 12.5vh, 120px); }
+
+/* ============ Menu: výrazná tlačítka ============ */
+.site-header .nav__links { gap: 8px; font-size: 15px; font-weight: 700; }
+.site-header .nav__links a {
+  display: inline-block; color: #fff; padding: 9px 16px; border-radius: 8px;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2);
+  transition: background .15s, border-color .15s;
+}
+.site-header .nav__links a:hover { background: var(--color-orange); border-color: var(--color-orange); color: #fff; }
+.site-header .nav__links a.is-active { background: rgba(219, 74, 31, .25); border-color: var(--color-orange); color: #fff; }
+.site-header .hamburger {
+  background: var(--color-orange); border: none; border-radius: 8px; color: #fff;
+  padding: 8px 14px; font-size: 24px; gap: 8px;
+}
+.site-header .hamburger::after { content: "Menu"; font-size: 15px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+.site-header .mobile-menu a:not(.btn) { font-size: 18px; font-weight: 700; padding-block: 14px; }
+@media (max-width: 1320px) and (min-width: 1181px) {
+  .site-header .nav__links { gap: 6px; font-size: 14px; }
+  .site-header .nav__links a { padding: 8px 11px; }
+}
+.site-header .mobile-menu .btn--primary { color: #fff; }
+@media (max-width: 900px) { .h-hero__inner { grid-template-columns: 1fr; } }
+
+/* ============ Winter Rum Club – velké promo ============ */
+.wrc { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #0f1418; padding-block: clamp(48px, 7vw, 88px); }
+.wrc__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.wrc__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(10, 14, 18, .96) 0%, rgba(10, 14, 18, .88) 50%, rgba(10, 14, 18, .7) 100%); }
+.wrc__inner { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: start; }
+.wrc__brand { display: flex; align-items: center; gap: 24px; }
+.wrc__logo { width: clamp(110px, 14vw, 180px); height: auto; flex: none; filter: drop-shadow(0 8px 24px rgba(0, 0, 0, .5)); }
+.wrc__rocnik { margin: 0 0 6px; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #9fd3ff; }
+.wrc__nazev { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 6.5vw, 92px); line-height: 1.02; }
+.wrc__nazev span { color: var(--color-orange); }
+.wrc__fakta { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, auto); gap: 12px; justify-content: start; }
+.wrc__fakta li { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); border-radius: 10px; padding: 12px 16px; font-weight: 700; font-size: 17px; }
+.wrc__fakta b { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #9fd3ff; margin-bottom: 4px; }
+.wrc__fakta small { display: block; font-weight: 500; font-size: 12px; color: rgba(255, 255, 255, .7); margin-top: 2px; }
+.wrc__popis { margin: 22px 0 0; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, .85); max-width: 60ch; }
+.wrc__cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 28px; }
+.wrc__qr { background: #fff; padding: 6px; border-radius: 8px; line-height: 0; }
+.wrc__qr img { width: 110px; height: 110px; }
+.wrc__cta-text { margin: 0; flex: 1 1 200px; font-size: 14px; color: rgba(255, 255, 255, .75); }
+.wrc__poradatele { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 32px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .15); }
+.wrc__poradatele > span { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.wrc__partner img { display: block; height: 44px; width: auto; }
+.wrc__partner--svetle { background: #fff; border-radius: 8px; padding: 4px 10px; }
+.wrc__partner--svetle img { height: 64px; }
+.wrc__program { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 14px; padding: 26px 28px; backdrop-filter: blur(4px); }
+.wrc__program h3 { margin: 0 0 12px; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #9fd3ff; }
+.wrc__mc { list-style: none; margin: 0; padding: 0; }
+.wrc__mc li { display: flex; gap: 14px; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.wrc__mc-cas { font-family: var(--font-display); font-size: 22px; color: var(--color-orange); min-width: 58px; }
+.wrc__mc strong { display: block; font-size: 15px; }
+.wrc__mc small { display: block; font-size: 12.5px; color: rgba(255, 255, 255, .65); }
+.wrc__pozn { margin: 10px 0 22px; font-size: 13px; color: rgba(255, 255, 255, .7); }
+.wrc__vystavovatele { margin: 0 0 18px; font-size: 14px; line-height: 1.7; color: rgba(255, 255, 255, .85); }
+.wrc__web { font-weight: 700; color: #9fd3ff; }
+@media (max-width: 1000px) { .wrc__inner { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .wrc__brand { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .wrc__fakta { grid-template-columns: 1fr 1fr; }
+  .wrc__fakta li:last-child { grid-column: 1 / -1; }
+  .wrc__program { padding: 20px; }
+  .wrc__partner img { height: 34px; }
+  .wrc__partner--svetle img { height: 52px; }
+}
