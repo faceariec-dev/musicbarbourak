@@ -7,12 +7,13 @@ import Hours from '../components/Hours.astro';
 import Polaroid from '../components/Polaroid.astro';
 import Ticker from '../components/Ticker.astro';
 import { site, tel, downloads } from '../data/site';
-import { doporucujeme, doporucujemeVlevo, kc } from '../data/napoje';
+import { napoje, doporucujeme, doporucujemeVlevo, kc } from '../data/napoje';
 import { signature } from '../data/specialni-drinky';
 import { terminy, pravidelne, colors } from '../data/akce';
 import { kviz } from '../data/kviz';
 import { aktualni } from '../data/novinky';
 import { prostory, sluzby } from '../data/prostory';
+import { rumTydne, rumTydneText, specialniRumy, aktualniRum } from '../data/rum-tydne';
 import { galerie } from '../data/galerie';
 import { ilustrace, vecery, bar } from '../data/ilustrace';
 import { recenze, hodnoceni, odkazNaRecenzi } from '../data/recenze';
@@ -48,10 +49,11 @@ const archiv = terminy
 const maArchiv = archiv.some((t) => (t.until ?? t.date) < today);
 // Úvod patří akcím (nejbližší dvě); novinky z baru jsou jen v sekci Bohatý bar a v pruhu
 // V úvodu jsou připravené všechny budoucí akce; skript ukáže dvě nejbližší, které ještě neskončily
-const heroAkce = nadchazejici;
+// Kvízové speciály s `naUvod: true` (např. Pohádkový) jsou v úvodu taky
+const heroAkce = budouci.filter((t) => !jeKviz(t) || t.naUvod);
 // bez skriptu: dvě nejbližší akce, stejný název jen jednou
 const heroVidet: typeof nadchazejici = [];
-for (const t of nadchazejici) if (heroVidet.length < 2 && !heroVidet.some((v) => v.title === t.title)) heroVidet.push(t);
+for (const t of heroAkce) if (heroVidet.length < 2 && !heroVidet.some((v) => v.title === t.title)) heroVidet.push(t);
 const maNovinky = heroAkce.length > 0;
 const datumDlouze = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'numeric' });
 
@@ -60,12 +62,20 @@ const kazdyTyden = pravidelne.filter((a) => a.dny);
 const den = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('cs-CZ', { weekday: 'short' });
 const mesic = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('cs-CZ', { month: 'short' });
 
+// Rum týdne: všechny akční rumy jsou ve stránce připravené, skript ukáže ten, který právě platí
+const rumTed = aktualniRum(today);
+const rumyListek = napoje.find((c) => c.id === 'rum')?.items ?? [];
+const rumAkce = rumTydne
+  .filter((r) => !r.do || r.do >= today)
+  .map((r) => { const v = rumyListek.find((i) => i.name === r.nazev); return { ...r, bezneCena: v?.price, objem: v?.volume }; });
+
 const ticker = [
   ...novinkyTed.map((n) => `Novinka: ${n.nazev}`),
-  'Krušovice na čepu',
-  'Radler grep & pomelo',
+  `${signature.name} · signature drink · ${kc(signature.price)}`,
+  'Bohém na čepu',
+  'Radler grep',
+  rumTed ? `Rum týdne: ${rumTed.nazev} · ${kc(rumTed.akcniCena)}` : 'Rum týdne za akční cenu',
   'Prémiové rumy, whisky a giny',
-  `${signature.name} · ${kc(signature.price)}`,
   'Úterý · Chytrý kvíz',
   'Pátek & sobota · Disco do 5:00',
   'Beer pong · šipky · deskovky',
@@ -76,7 +86,7 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
 ---
 <Base
   title="Music Bar Bourák – bohatý bar na Chodově | Praha"
-  description="Music Bar Bourák na Chodově (Ke Kateřinkám 1411/17, Praha): Krušovice na čepu, prémiové značky a koktejly, nejlepší obsluha na Jižáku. Každé úterý Chytrý kvíz, o víkendu disco do 5:00, beer pong, šipky, TOM'S Pizza a soukromé akce."
+  description="Music Bar Bourák na Chodově (Ke Kateřinkám 1411/17, Praha): Bohém na čepu, signature drink Bourák, rum týdne, prémiové značky a koktejly, nejlepší obsluha na Jižáku. Každé úterý Chytrý kvíz, o víkendu disco do 5:00, beer pong, šipky, TOM'S Pizza a soukromé akce."
 >
   <Header />
 
@@ -89,7 +99,7 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
         <div class="h-hero__text">
           <p class="eyebrow eyebrow--light">Music bar · Praha – Chodov</p>
           <h1 class="h-hero__title"><span>Bohatý bar</span> <em>na Jižáku.</em></h1>
-          <p class="h-hero__lead">Krušovice na čepu, prémiové značky, koktejly a obsluha, kvůli které se sem vracíte. K tomu kvízy, speciální akce a o víkendu disco 80ky & 90ky až do pěti do rána.</p>
+          <p class="h-hero__lead">Bohém na čepu, prémiové rumy, náš signature drink Bourák a obsluha, kvůli které se sem vracíte. K tomu kvízy, speciální akce a o víkendu disco 80ky & 90ky až do pěti do rána.</p>
           <div class="h-hero__actions">
             <a href={tel(site.phone)} class="btn btn--primary btn--lg">Rezervovat stůl</a>
             <a href="#napoje" class="btn btn--ghost btn--lg">Co máme na baru</a>
@@ -99,13 +109,13 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
         {maNovinky && (
           <div class="hero-news" id="heroNews" aria-label="Nejbližší akce v Bouráku">
             {heroAkce.map((ev, i) => (
-              <a class:list={['hero-news__item', { 'hero-news__item--velka': ev === heroVidet[0] }]} href="#program" data-until={ev.until ?? ev.date} hidden={!heroVidet.includes(ev)}>
+              <a class:list={['hero-news__item', { 'hero-news__item--velka': ev === heroVidet[0] }]} href={jeKviz(ev) ? '#kviz' : '#program'} data-until={ev.until ?? ev.date} hidden={!heroVidet.includes(ev)}>
                 {ev.plakat && <Image src={ev.plakat} alt="" class="hero-news__img" widths={[200, 400]} sizes="160px" />}
                 <span class="hero-news__text">
                   <span class="hero-news__label" data-kdy={ev.date}>{datumDlouze(ev.date)}{ev.time && ` · ${ev.time}`}</span>
                   <strong class="hero-news__title">{ev.title}</strong>
                   <span class="hero-news__meta">{ev.tag.toLowerCase()}{ev.vstupne && ` · vstupné ${ev.vstupne}`}</span>
-                  <span class="hero-news__vice">Více v programu →</span>
+                  <span class="hero-news__vice">{jeKviz(ev) ? 'Přihlásit tým →' : 'Více v programu →'}</span>
                 </span>
               </a>
             ))}
@@ -113,7 +123,7 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
         )}
         <div class="h-hero__photos" aria-hidden="true" id="heroPhotos" hidden={maNovinky}>
           <Polaroid src={barFoto} alt="" caption="U baru se nestojí sám" tilt={-6} width={260} ratio="4 / 3" />
-          <Polaroid src={signature.foto} alt="" caption="Tác Bouráčků, prosím!" tilt={5} width={220} ratio="1" />
+          <Polaroid src={signature.foto} alt="" caption="Tác Bouráků, prosím!" tilt={5} width={220} ratio="1" />
         </div>
       </div>
     </section>
@@ -127,11 +137,11 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
           <div>
             <p class="eyebrow">Na baru</p>
             <h2 class="h-title" id="napoje-title">Bohatý bar</h2>
-            <p class="h-lead">Na výběr je opravdu všechno. Od čepovaného piva přes prémiové rumy a whisky po koktejly na míru.</p>
+            <p class="h-lead">Na výběr je opravdu všechno. Od čepovaného Bohéma přes prémiové rumy a whisky po Spritz menu a náš Bourák.</p>
           </div>
           <div class="h-head__links">
-            <a href={url('napojovy-listek/')} class="btn btn--outline">Celý nápojový lístek</a>
-            <a href={url('specialni-drinky/')} class="btn btn--dark">Koktejlový lístek</a>
+            <a href={url('napojovy-listek/')} class="btn btn--dark">Celý nápojový lístek</a>
+            <a href="#rum-tydne" class="btn btn--outline">Rum týdne</a>
           </div>
         </header>
 
@@ -158,14 +168,15 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
         </ul>
 
         <div class="drinks-split">
-          <a href={url('specialni-drinky/')} class="bouracek">
-            <Image src={signature.img} alt="Bouráček – speciální drink Music Bar Bourák" class="bouracek__img" widths={[500, 900]} sizes="(max-width: 900px) 100vw, 45vw" />
+          <a href={url('napojovy-listek/')} class="bouracek">
+            <Image src={signature.img} alt="Bourák – signature drink Music Bar Bourák" class="bouracek__img" widths={[500, 900]} sizes="(max-width: 900px) 100vw, 45vw" />
             <div class="bouracek__text">
-              <span class="bouracek__badge">Drink, který jinde nedostanete</span>
+              <span class="bouracek__signature">{signature.tagline}</span>
               <h3 class="bouracek__name">{signature.name}</h3>
+              <p class="bouracek__popis">{signature.popis}</p>
               <span class="bouracek__price">{kc(signature.price)}</span>
             </div>
-            <Polaroid src={signature.foto} alt="Tác Bouráčků na baru" caption="Takhle se nosí u nás" tilt={-5} width={190} ratio="1" class="bouracek__polaroid" />
+            <Polaroid src={signature.foto} alt="Tác Bouráků na baru" caption="Takhle se nosí u nás" tilt={-5} width={190} ratio="1" class="bouracek__polaroid" />
           </a>
 
           <div class="menu-preview">
@@ -178,7 +189,7 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
                     <ul>
                       {cat.items.map((it) => (
                         <li>
-                          <span class="menu-preview__nazev">{it.name}{it.volume && <small> {it.volume}</small>}{it.note === 'Novinka' && <span class="menu-preview__novinka">Novinka</span>}</span>
+                          <span class="menu-preview__nazev">{it.name}{it.volume && <small> {it.volume}</small>}{it.note === 'Novinka' && <span class="menu-preview__novinka">Novinka</span>}{it.note === 'Signature drink' && <span class="menu-preview__novinka menu-preview__signature">Signature</span>}</span>
                           <span class="menu-preview__dots" aria-hidden="true"></span>
                           <span class="menu-preview__price">{kc(it.price)}</span>
                         </li>
@@ -193,6 +204,47 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
               <span>Další rumy, whisky, gin, tequila, likéry a lahvové pivo najdete v lístku.</span>
               {downloads.map((d) => <a class="menu-preview__pdf" href={url(d.file)}>{d.title} (PDF)</a>)}
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RUM TÝDNE ============ -->
+    <section id="rum-tydne" class="h-section rum-tydne" aria-labelledby="rum-tydne-title">
+      <div class="container h-split">
+        <div class="h-split__text">
+          <p class="eyebrow">Akce na baru</p>
+          <h2 class="h-title" id="rum-tydne-title">{rumTydneText.nadpis}</h2>
+          <p class="h-lead">{rumTydneText.lead}</p>
+          <div class="rum-tydne__akce" id="rumTydne">
+            {rumAkce.map((r) => (
+              <div class="rum-tydne__karta" data-od={r.od} data-until={r.do} hidden={!(rumTed && r.nazev === rumTed.nazev && r.od === rumTed.od)}>
+                <span class="rum-tydne__stitek">Tento týden</span>
+                <h3 class="rum-tydne__nazev">{r.nazev}</h3>
+                {r.popis && <p>{r.popis}</p>}
+                <p class="rum-tydne__cena">
+                  {kc(r.akcniCena)}{r.objem && <small> / {r.objem}</small>}
+                  {r.bezneCena && r.bezneCena > r.akcniCena && <s>{kc(r.bezneCena)}</s>}
+                </p>
+              </div>
+            ))}
+            <p class="rum-tydne__bez" id="rumBezAkce" hidden={Boolean(rumTed)}>{rumTydneText.bezAkce}</p>
+          </div>
+        </div>
+        <div class="rum-tydne__police">
+          <Image src={ilustrace.rum} alt="" class="rum-tydne__img" widths={[500, 900]} sizes="(max-width: 900px) 100vw, 45vw" />
+          <div class="rum-tydne__seznam">
+            <h3>Speciální rumy z naší police</h3>
+            <ul>
+              {specialniRumy.map((r) => (
+                <li>
+                  <span>{r.name}{r.volume && <small> {r.volume}</small>}</span>
+                  <span class="menu-preview__dots" aria-hidden="true"></span>
+                  <span>{kc(r.price)}</span>
+                </li>
+              ))}
+            </ul>
+            <a href={url('napojovy-listek/')} class="h-link">Všechny rumy v lístku →</a>
           </div>
         </div>
       </div>
@@ -279,6 +331,12 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
                   {hlavniAkce.odkaz && <a class="btn btn--primary" href={hlavniAkce.odkaz} target="_blank" rel="noopener">{hlavniAkce.odkazText ?? 'Více informací'}</a>}
                   {hlavniAkce.archiv && <a class:list={['btn', hlavniAkce.odkaz ? 'akce-velka__btn-obrys' : 'btn--primary']} href="#rezervace">Rezervovat stůl</a>}
                 </div>
+                {hlavniAkce.qr && (
+                  <div class="qr-blok qr-blok--svetly">
+                    <img src={url(hlavniAkce.qr)} alt={`QR kód: ${hlavniAkce.odkazText ?? 'odkaz'}`} width="120" height="120" loading="lazy" />
+                    <span>Naskenujte telefonem{hlavniAkce.odkazText && <>: <strong>{hlavniAkce.odkazText.toLowerCase()}</strong></>}</span>
+                  </div>
+                )}
               </div>
             </li>
           )}
@@ -372,7 +430,16 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
               <li><strong>{k.nadpis}</strong><span>{k.text}</span></li>
             ))}
           </ol>
-          <a href={kviz.prihlaska} class="btn btn--primary btn--lg" target="_blank" rel="noopener">Přihlásit tým na chytrykviz.cz</a>
+          <div class="kviz-prihlaska">
+            <a href={kviz.prihlaska} class="kviz-prihlaska__qr" target="_blank" rel="noopener" aria-label="QR kód: přihláška týmu na chytrykviz.cz">
+              <img src={url(kviz.qr)} alt="QR kód na přihlášku týmu" width="150" height="150" loading="lazy" />
+            </a>
+            <div class="kviz-prihlaska__text">
+              <strong>Naskenujte a přihlaste tým</strong>
+              <span>QR kód vede na stránku Bouráku na chytrykviz.cz se všemi termíny úterních kvízů i speciálů.</span>
+              <a href={kviz.prihlaska} class="btn btn--primary" target="_blank" rel="noopener">Přihlásit tým na chytrykviz.cz</a>
+            </div>
+          </div>
         </div>
         <div class="h-kviz__collage" aria-hidden="true">
           <Polaroid src={kviz.plakat} alt="" caption="Přihlas tým přes QR" tilt={4} width={300} />
@@ -502,9 +569,11 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
             <li><a href={site.facebook} target="_blank" rel="noopener">Facebook</a></li>
             <li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></li>
           </ul>
-          <div class="kontakt__services">
-            {sluzby.map((s) => <span class="chip"><strong>{s.title}</strong> {s.desc}</span>)}
-          </div>
+          {sluzby.length > 0 && (
+            <div class="kontakt__services">
+              {sluzby.map((s) => <span class="chip"><strong>{s.title}</strong> {s.desc}</span>)}
+            </div>
+          )}
         </div>
         <div class="kontakt__hours">
           <h3>Otevírací doba</h3>

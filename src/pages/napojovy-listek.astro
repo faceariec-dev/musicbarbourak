@@ -30,7 +30,6 @@ const title = jidlo.length ? 'Jídelní a nápojový lístek' : 'Nápojový lís
         <div class="listek-head__actions">
           {downloads.map((d) => <a class="btn btn--outline btn--sm" href={url(d.file)}>{d.title} (PDF)</a>)}
           <button type="button" class="btn btn--outline btn--sm" id="printBtn">Vytisknout / uložit PDF</button>
-          <a class="btn btn--primary btn--sm" href={url('specialni-drinky/')}>Speciální drinky →</a>
         </div>
       </div>
 

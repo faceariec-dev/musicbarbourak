@@ -115,6 +115,21 @@ const zitraIso = () => {
   return isoDen(d);
 };
 
+// Rum týdne: ukázat akční rum, který platí dnes (web se mezi akcemi nemusí znovu sestavit)
+function initRumTydne() {
+  const box = document.getElementById('rumTydne');
+  if (!box) return;
+  const today = isoDen(new Date());
+  let ukazano = false;
+  box.querySelectorAll<HTMLElement>('.rum-tydne__karta').forEach((el) => {
+    const plati = !ukazano && (el.dataset.od ?? '') <= today && (!el.dataset.until || el.dataset.until >= today);
+    el.hidden = !plati;
+    if (plati) ukazano = true;
+  });
+  const bez = document.getElementById('rumBezAkce');
+  if (bez) bez.hidden = ukazano;
+}
+
 function initAkceList() {
   const today = isoDen(new Date());
   document.querySelectorAll<HTMLElement>('#akceList [data-until], #heroNews [data-until], #kvizSpecialy [data-until], .bar-novinka[data-until]').forEach((el) => {
@@ -344,6 +359,7 @@ initMobileMenu();
 initActiveNav();
 initEventsCarousel();
 initAkceList();
+initRumTydne();
 initOpeningHours();
 initReservationForm();
 initPrint();
