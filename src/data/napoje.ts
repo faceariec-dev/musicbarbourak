@@ -32,8 +32,6 @@ export const napoje: Category[] = [
       { name: "Krušovice Bohém", volume: "0,3 l", price: 33 },
       { name: "Krušovice Bohém", volume: "0,5 l", price: 53 },
       { name: "Strongbow Cider", volume: "0,4 l", price: 53 },
-      { name: "Zlatopramen Radler Grep nealko", volume: "0,5 l", price: 49 },
-      { name: "Zlatopramen Radler Grep nealko", volume: "0,3 l", price: 39 },
       { name: "Krušovice 11", volume: "0,3 l" },
       { name: "Krušovice 11", volume: "0,5 l" },
       { name: "Beránek 13°", volume: "0,4 l" },
@@ -95,20 +93,6 @@ export const napoje: Category[] = [
       { name: "Jungle Bird" },
       { name: "Kozičky", price: 89 },
       { name: "Krakoláda" },
-      { name: "Limoncello Spritz", price: 135 },
-      { name: "Long Island Iced Tea", price: 165 },
-      { name: "Margarita", price: 170 },
-      { name: "Mimosa", price: 105 },
-      { name: "Mojito", price: 135 },
-      { name: "Moscow Mule", price: 115 },
-      { name: "Piña Colada", price: 135 },
-      { name: "Piña Colada Kraken", price: 160 },
-      { name: "Sarti Spritz", price: 135 },
-      { name: "Sex on the Beach", price: 125 },
-      { name: "Skinny Bitch", price: 85 },
-      { name: "Tequila Sunrise", price: 125 },
-      { name: "Vesper", price: 190 },
-      { name: "White Russian", price: 90 },
     ],
   },
   {
@@ -116,7 +100,6 @@ export const napoje: Category[] = [
     title: "Mocktail",
     icon: "🍋",
     items: [
-      { name: "Mojito Virgin", price: 95 },
       { name: "Bohemian Gin Pink & Tonic", price: 95 },
       { name: "Bohemian Pink Zero" },
     ],
@@ -156,12 +139,8 @@ export const napoje: Category[] = [
       { name: "Kakadu Elixir de Banana", volume: "0,04 l", price: 75 },
       { name: "Kraken Black Spiced", volume: "0,04 l", price: 75 },
       { name: "Legendario Elixir de Cuba 7 yo", volume: "0,04 l", price: 90 },
-      { name: "Legendario Ronssé", volume: "0,04 l", price: 85 },
       { name: "Ron Abuelo Añejo 12 Años", volume: "0,04 l", price: 120 },
       { name: "Ron Abuelo Añejo 7 Años", volume: "0,04 l", price: 85 },
-      { name: "Ron Zacapa 23 Centenario", volume: "0,04 l", price: 149 },
-      { name: "Santiago de Cuba Añejo 8 yo", volume: "0,04 l", price: 99 },
-      { name: "Santiago de Cuba Extra Añejo 11 yo", volume: "0,04 l", price: 149 },
     ],
   },
   {
@@ -180,9 +159,6 @@ export const napoje: Category[] = [
       { name: "Grant's 8", volume: "0,04 l", price: 85 },
       { name: "Johnnie Walker Black Label", volume: "0,04 l", price: 120 },
       { name: "Johnnie Walker Red Label", volume: "0,04 l", price: 69 },
-      { name: "Monkey Shoulder", volume: "0,04 l", price: 120 },
-      { name: "Tullamore D.E.W.", volume: "0,04 l", price: 69 },
-      { name: "Tullamore D.E.W. Honey", volume: "0,04 l", price: 69 },
     ],
   },
   {
@@ -211,7 +187,6 @@ export const napoje: Category[] = [
       { name: "Gordon's Premium Pink Gin", volume: "0,04 l", price: 79 },
       { name: "Hendrick's Gin", volume: "0,04 l", price: 120 },
       { name: "Roku Gin", volume: "0,04 l", price: 99 },
-      { name: "Tanqueray London Dry Gin", volume: "0,04 l", price: 95 },
     ],
   },
   {
@@ -224,9 +199,6 @@ export const napoje: Category[] = [
       { name: "Amundsen Expedition", volume: "0,04 l" },
       { name: "Amundsen Twist", volume: "0,04 l" },
       { name: "Finlandia Coconut", volume: "0,04 l", price: 60 },
-      { name: "Pravda", volume: "0,04 l", price: 105 },
-      { name: "Stoli", volume: "0,04 l", price: 79 },
-      { name: "Vodka Seven", volume: "0,04 l", price: 59 },
     ],
   },
   {
@@ -234,13 +206,8 @@ export const napoje: Category[] = [
     title: "Tequila",
     icon: "🌵",
     items: [
-      { name: "Tres Alegres Compadres Blanco", volume: "0,04 l", price: 95 },
-      { name: "Tres Alegres Compadres Reposado", volume: "0,04 l", price: 95 },
-      { name: "Teremana Blanco", volume: "0,04 l", price: 120 },
-      { name: "Teremana Reposado", volume: "0,04 l", price: 120 },
       { name: "Herencia de Plata Blanco", volume: "0,04 l", price: 95 },
       { name: "Don Julio Blanco", volume: "0,04 l", price: 190 },
-      { name: "Mezcal San Cosme", volume: "0,04 l", price: 130 },
     ],
   },
   {
@@ -248,9 +215,6 @@ export const napoje: Category[] = [
     title: "Brandy a koňak",
     icon: "🥃",
     items: [
-      { name: "Metaxa Honey Shot", volume: "0,04 l", price: 50 },
-      { name: "Rémy Martin", volume: "0,04 l", price: 120 },
-      { name: "Metaxa 12*", volume: "0,04 l", price: 120 },
       { name: "Calvados", volume: "0,04 l" },
     ],
   },
@@ -268,7 +232,6 @@ export const napoje: Category[] = [
       { name: "Baron Hildprandt Třešeň", volume: "0,04 l" },
       { name: "Baron Trenck", volume: "0,04 l" },
       { name: "Hruškovice", volume: "0,04 l" },
-      { name: "Sambuca", volume: "0,04 l", price: 85 },
     ],
   },
   {
@@ -285,8 +248,6 @@ export const napoje: Category[] = [
       { name: "Fernet Stock Original", volume: "0,04 l", price: 55 },
       { name: "Jägermeister", volume: "0,04 l", price: 69 },
       { name: "Jeřabinka", volume: "0,04 l", price: 79 },
-      { name: "Mandlička", volume: "0,04 l", price: 79 },
-      { name: "Višnička", volume: "0,04 l", price: 79 },
     ],
   },
   {
@@ -306,8 +267,6 @@ export const napoje: Category[] = [
       { name: "Borghetti Espresso", volume: "0,04 l" },
       { name: "Crème de la Crème", volume: "0,04 l", price: 75 },
       { name: "Kahlúa", volume: "0,04 l" },
-      { name: "Malibu", volume: "0,04 l", price: 65 },
-      { name: "Shanky's Whip 33 %", volume: "0,04 l", price: 65 },
     ],
   },
   {
@@ -322,23 +281,11 @@ export const napoje: Category[] = [
     ],
   },
   {
-    id: "vino",
-    title: "Víno sudové (Vinařství Krist)",
-    icon: "🍷",
-    naUvod: true,
-    items: [
-      { name: "Rozlévané bílé víno (dle nabídky)", volume: "0,2 l", price: 52 },
-      { name: "Rozlévané červené víno (dle nabídky)", volume: "0,2 l", price: 52 },
-    ],
-  },
-  {
     id: "sekt",
     title: "Sekt a šumivé víno",
     icon: "🥂",
     items: [
       { name: "Bohemia Sekt", volume: "0,75 l", price: 320 },
-      { name: "Prosecco", volume: "0,75 l", price: 450 },
-      { name: "Prosecco", volume: "0,1 l", price: 35 },
     ],
   },
   {
@@ -347,15 +294,8 @@ export const napoje: Category[] = [
     icon: "🥤",
     naUvod: true,
     items: [
-      { name: "Pepsi Cola", volume: "0,25 l", price: 50 },
-      { name: "Mirinda", volume: "0,25 l", price: 50 },
-      { name: "Schweppes Tonic", volume: "0,25 l", price: 50 },
       { name: "Džusy Toma (dle nabídky)", volume: "0,25 l", price: 50 },
-      { name: "Mattoni jemně perlivá", volume: "0,33 l", price: 50 },
-      { name: "Aquila neperlivá", volume: "0,33 l", price: 50 },
       { name: "Domácí limonáda (dle nabídky)", volume: "0,5 l", price: 65 },
-      { name: "Red Bull", volume: "0,25 l", price: 69 },
-      { name: "Postmix", volume: "0,1 l", price: 15 },
       { name: "Ginger Beer" },
       { name: "Double Dutch Tonic" },
       { name: "Energy drink", volume: "0,1 l" },
@@ -371,16 +311,13 @@ type Odkaz = [kategorie: string, nazev: string, objem?: string, naWebu?: string]
 // Pořadí skupin = pořadí na webu; prvních `doporucujemeVlevo` skupin je v levém sloupci.
 const vyber: { title: string; polozky: Odkaz[] }[] = [
   {
-    // Nejobjednávanější drinky a dražší speciality. Bourák (signature drink) vždy první.
     title: 'Míchané drinky',
     polozky: [
-      ['michane', 'Bourák'],
       ['michane', 'Aperol Spritz'],
-      ['michane', 'Mojito'],
-      ['michane', 'Long Island Iced Tea'],
-      ['michane', 'Piña Colada Kraken'],
-      ['michane', 'Fruit Margarita Frozen'],
-      ['michane', 'Vesper'],
+      ['michane', 'Cuba Libre'],
+      ['michane', 'Gin & Tonic'],
+      ['michane', 'Dark & Stormy'],
+      ['michane', 'Caipirinha'],
     ],
   },
   {
@@ -388,23 +325,34 @@ const vyber: { title: string; polozky: Odkaz[] }[] = [
     polozky: [
       ['cepovane-pivo', 'Krušovice Bohém', '0,5 l'],
       ['cepovane-pivo', 'Beránek 13°', '0,5 l'],
-      ['cepovane-pivo', 'Zlatopramen Radler Grep nealko', '0,5 l', 'Radler grep nealko'],
+      ['cepovane-pivo', 'IPA'],
     ],
   },
   {
-    title: 'Víno',
+    title: 'Teplé nápoje',
     polozky: [
-      ['vino', 'Rozlévané bílé víno (dle nabídky)', undefined, 'Bílé víno'],
-      ['vino', 'Rozlévané červené víno (dle nabídky)', undefined, 'Červené víno'],
+      ['teple', 'Grog'],
+      ['teple', 'Horká Griotka'],
+    ],
+  },
+  {
+    title: 'Prémiové rumy',
+    polozky: [
+      ['rum', 'Diplomatico'],
+      ['rum', 'Don Papa'],
+      ['rum', 'Flor de Caña Centenario 12 yo', undefined, 'Flor de Caña 12 yo'],
+      ['rum', 'Ron Abuelo Añejo 12 Años', undefined, 'Ron Abuelo 12 Años'],
+      ['rum', 'El General 15 yo'],
+      ['rum', 'Legendario Elixir de Cuba 7 yo', undefined, 'Legendario 7 yo'],
     ],
   },
   {
     title: 'Bez alkoholu',
     polozky: [
-      ['mocktail', 'Mojito Virgin'],
       ['nealko', 'Domácí limonáda (dle nabídky)', undefined, 'Domácí limonáda'],
       ['mocktail', 'Bohemian Gin Pink & Tonic', undefined, 'Gin Pink & Tonic nealko'],
-      ['nealko', 'Red Bull'],
+      ['nealko', 'Ginger Beer'],
+      ['nealko', 'Double Dutch Tonic'],
     ],
   },
 ];
