@@ -27,8 +27,8 @@ export const rumTydneText = {
 };
 
 const vyberSpecialnich: [nazev: string, naWebu?: string][] = [
-  ['Ron Zacapa 23 Centenario', 'Ron Zacapa 23'],
-  ['Santiago de Cuba Extra Añejo 11 yo', 'Santiago de Cuba 11 yo'],
+  ['Diplomatico'],
+  ['Kraken Black Spiced', 'Kraken'],
   ['El General 15 yo'],
   ['Don Papa'],
   ['Flor de Caña Centenario 12 yo', 'Flor de Caña 12 yo'],
