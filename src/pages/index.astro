@@ -7,7 +7,7 @@ import Hours from '../components/Hours.astro';
 import Polaroid from '../components/Polaroid.astro';
 import Ticker from '../components/Ticker.astro';
 import { site, tel, downloads } from '../data/site';
-import { napoje, doporucujeme, doporucujemeVlevo, kc } from '../data/napoje';
+import { napoje, doporucujeme, doporucujemeVlevo, kc, ukazatCeny } from '../data/napoje';
 import { signature } from '../data/specialni-drinky';
 import { terminy, pravidelne, colors } from '../data/akce';
 import { kviz } from '../data/kviz';
@@ -191,8 +191,8 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
                       {cat.items.map((it) => (
                         <li>
                           <span class="menu-preview__nazev">{it.name}{it.volume && <small> {it.volume}</small>}{it.note === 'Novinka' && <span class="menu-preview__novinka">Novinka</span>}{it.note === 'Signature drink' && <span class="menu-preview__novinka menu-preview__signature">Signature</span>}</span>
-                          <span class="menu-preview__dots" aria-hidden="true"></span>
-                          <span class="menu-preview__price">{kc(it.price)}</span>
+                          {ukazatCeny && it.price != null && <span class="menu-preview__dots" aria-hidden="true"></span>}
+                          {ukazatCeny && it.price != null && <span class="menu-preview__price">{kc(it.price)}</span>}
                         </li>
                       ))}
                     </ul>
@@ -225,7 +225,7 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
                 {r.popis && <p>{r.popis}</p>}
                 <p class="rum-tydne__cena">
                   {kc(r.akcniCena)}{r.objem && <small> / {r.objem}</small>}
-                  {r.bezneCena && r.bezneCena > r.akcniCena && <s>{kc(r.bezneCena)}</s>}
+                  {ukazatCeny && r.bezneCena && r.bezneCena > r.akcniCena && <s>{kc(r.bezneCena)}</s>}
                 </p>
               </div>
             ))}
@@ -240,8 +240,8 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
               {specialniRumy.map((r) => (
                 <li>
                   <span>{r.name}{r.volume && <small> {r.volume}</small>}</span>
-                  <span class="menu-preview__dots" aria-hidden="true"></span>
-                  <span>{kc(r.price)}</span>
+                  {ukazatCeny && r.price != null && <span class="menu-preview__dots" aria-hidden="true"></span>}
+                  {ukazatCeny && r.price != null && <span>{kc(r.price)}</span>}
                 </li>
               ))}
             </ul>
