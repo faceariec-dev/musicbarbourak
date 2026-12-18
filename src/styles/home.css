@@ -607,3 +607,7 @@
   .wrc__partner img { height: 34px; }
   .wrc__partner--svetle img { height: 52px; }
 }
+/* Winter Rum Club jako velká karta v Programu */
+.akce-list .wrc { grid-column: 1 / -1; border-radius: 14px; padding: clamp(24px, 4vw, 48px); scroll-margin-top: calc(var(--header-height) + 16px); }
+.akce-list .wrc .wrc__nazev { font-size: clamp(38px, 5vw, 72px); }
+.akce-list .wrc .wrc__inner { gap: 36px; }
