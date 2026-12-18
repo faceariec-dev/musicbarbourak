@@ -87,6 +87,8 @@ const ticker = [
 const ukazWrc = wrc.do >= today;
 
 const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'Soukromá párty', 'Jiné'];
+import Stromek from '../components/Stromek.astro';
+import SnihPozadi from '../components/SnihPozadi.astro';
 ---
 <Base
   title="Music Bar Bourák – bohatý bar na Chodově | Praha"
@@ -99,6 +101,8 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
     <section id="uvod" class:list={['h-hero', { 'h-hero--novinky': maNovinky }]} aria-label="Úvod">
       <Image src={ilustrace.barPolice} alt="" class="h-hero__bg" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
       <div class="h-hero__shade" aria-hidden="true"></div>
+      {vanoceTed(today) && <SnihPozadi />}
+      {vanoceTed(today) && <Stromek />}
       <div class="container h-hero__inner">
         <div class="h-hero__text">
           {vanoceTed(today) && vanoce.prani.filter((p) => (!p.do || p.do >= today)).map((p) => (

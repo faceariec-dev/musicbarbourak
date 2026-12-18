@@ -1,8 +1,8 @@
 ---
 import { vanoceTed } from '../data/sezona';
 const dnes = new Date().toISOString().slice(0, 10);
-const vlocky = Array.from({ length: 36 }, (_, i) => ({
-  x: (i * 37) % 100,
+const vlocky = Array.from({ length: 16 }, (_, i) => ({
+  x: (i * 41 + 7) % 100,
   d: 9 + ((i * 7) % 9),
   z: -((i * 13) % 17),
   s: 4 + ((i * 5) % 7),
