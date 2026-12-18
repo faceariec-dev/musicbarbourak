@@ -104,7 +104,7 @@ import SnihPozadi from '../components/SnihPozadi.astro';
       {vanoceTed(today) && <SnihPozadi />}
       <div class="container h-hero__inner">
         <div class="h-hero__text">
-          {vanoceTed(today) && vanoce.prani.filter((p) => (!p.do || p.do >= today)).map((p) => (
+          {vanoceTed(today) && vanoce.ukazatPrani && vanoce.prani.filter((p) => (!p.do || p.do >= today)).map((p) => (
             <p class="vanoce-stitek" data-sezona-od={p.od} data-sezona-do={p.do} hidden={!!p.od && p.od > today}><span aria-hidden="true">{p.ikona}</span> {p.text}</p>
           ))}
           <p class="eyebrow eyebrow--light">Music bar · Praha – Chodov</p>

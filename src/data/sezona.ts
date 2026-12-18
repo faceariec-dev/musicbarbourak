@@ -2,6 +2,8 @@
 // Vypíná se ručně: aktivni: false. Konec podle data není nastavený.
 export const vanoce = {
   aktivni: true,
+  // Přání v úvodu (velký vánoční nápis). Teď vypnuté, zapíná se true.
+  ukazatPrani: false,
   // Přání v úvodu: do `do` (včetně) se ukazuje první, potom druhé. Přepíná se samo podle data.
   prani: [
     { text: 'Veselé Vánoce a šťastný nový rok 2027', ikona: '🎄', do: '2026-12-26' },
