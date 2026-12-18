@@ -696,3 +696,10 @@ body.zoom-otevreno { overflow: hidden; }
 .h-hero__today { display: none !important; }
 .h-hvezdy i { opacity: .15; }
 .h-hero .eyebrow { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 14px rgba(0, 0, 0, .8); }
+/* větší vánoční nápis v úvodu */
+.vanoce-stitek {
+  font-size: clamp(30px, 3.4vw, 46px); gap: 12px; padding: 10px 26px 12px; margin-bottom: 20px;
+  border-width: 2px; background: rgba(20, 60, 35, .7); box-shadow: 0 0 30px rgba(255, 213, 74, .25);
+  text-shadow: 0 0 14px rgba(255, 213, 74, .45);
+}
+@media (max-width: 640px) { .vanoce-stitek { font-size: 27px; padding: 8px 16px 10px; gap: 8px; } }
