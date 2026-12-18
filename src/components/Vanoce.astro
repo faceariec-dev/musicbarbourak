@@ -12,6 +12,7 @@ const vlocky = Array.from({ length: 60 }, (_, i) => ({
 {vanoceTed(dnes) && (
   <>
     <div class="girlanda" aria-hidden="true"></div>
+    <div class="snih-ram" aria-hidden="true"><span class="snih-ram__dole"></span><span class="snih-ram__l"></span><span class="snih-ram__p"></span></div>
     <div class="snih" aria-hidden="true">
       {vlocky.map((v) => <i style={`left:${v.x}%;--d:${v.d}s;--z:${v.z}s;--s:${v.s}px;--o:${v.o};--b:${v.b}px`}></i>)}
     </div>
