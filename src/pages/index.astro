@@ -40,8 +40,11 @@ const probehleKvizy = [...kvizSkupiny.values()]
   .map((sk) => ({ title: sk[0].title.replace(/^Chytrý kvíz:\s*/i, ''), plakat: sk[0].plakat!, po: sk[sk.length - 1].until ?? sk[sk.length - 1].date, kdy: sk.map((t) => kratkeDatum(t.date)).join(' a ') + ' ' + sk[0].date.slice(0, 4) }))
   .sort((a, b) => b.po.localeCompare(a.po));
 // Nejbližší akce s plakátem = velká karta v Programu a upoutávka v úvodu
-const hlavniAkce = nadchazejici.find((t) => t.plakat);
-const dalsiAkce = nadchazejici.filter((t) => t !== hlavniAkce);
+// Akce s vlastním promo blokem (Winter Rum Club) se v Programu neukazují podruhé
+const ukazWrc = wrc.do >= today;
+const vProgramu = nadchazejici.filter((t) => !(ukazWrc && t.promo === '#winter-rum-club'));
+const hlavniAkce = vProgramu.find((t) => t.plakat);
+const dalsiAkce = vProgramu.filter((t) => t !== hlavniAkce);
 const novinkyTed = aktualni(today);
 // Archiv koncertů: odehrané akce s `archiv: true`, nejnovější první.
 // Budoucí koncerty jsou v archivu připravené skryté a skript je odkryje po skončení.
@@ -83,8 +86,6 @@ const ticker = [
   'Beer pong · šipky · deskovky',
   "TOM'S Pizza",
 ].filter((t, i, all) => all.indexOf(t) === i)
-
-const ukazWrc = wrc.do >= today;
 
 const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'Soukromá párty', 'Jiné'];
 import Stromek from '../components/Stromek.astro';
@@ -143,57 +144,6 @@ import SnihPozadi from '../components/SnihPozadi.astro';
 
     <Ticker items={ticker} />
 
-    <!-- ============ WINTER RUM CLUB (velké promo) ============ -->
-    {ukazWrc && (
-      <section id="winter-rum-club" class="wrc" aria-labelledby="wrc-title" data-until={wrc.do}>
-        <Image src={wrc.foto} alt="" class="wrc__bg" widths={[800, 1400, 1800]} sizes="100vw" />
-        <div class="wrc__shade" aria-hidden="true"></div>
-        <div class="container wrc__inner">
-          <div class="wrc__hlavni">
-            <div class="wrc__brand">
-              <Image src={wrc.logo} alt="Winter Rum Club" class="wrc__logo" widths={[200, 400]} sizes="180px" />
-              <div>
-                <p class="wrc__rocnik">{wrc.rocnik} · u nás v Bouráku</p>
-                <h2 class="wrc__nazev" id="wrc-title">{wrc.nazev} <span>2027</span></h2>
-              </div>
-            </div>
-            <ul class="wrc__fakta">
-              <li><b>Kdy</b>{wrc.datum}</li>
-              <li><b>Čas</b>{wrc.cas}</li>
-              <li><b>Vstupenka</b>{wrc.cena}<small>{wrc.cenaPozn}</small></li>
-            </ul>
-            <p class="wrc__popis">{wrc.popis}</p>
-            <div class="wrc__cta">
-              <a class="btn btn--primary btn--lg" href={wrc.vstupenky} target="_blank" rel="noopener">Koupit vstupenku</a>
-              <a class="wrc__qr" href={wrc.vstupenky} target="_blank" rel="noopener" aria-label="QR kód na vstupenky">
-                <img src={url(wrc.qr)} alt="QR kód na vstupenky" width="110" height="110" loading="lazy" />
-              </a>
-              <p class="wrc__cta-text">Vstupenky online na Alkoholog.cz nebo přímo u nás na baru. Kapacita je omezená.</p>
-            </div>
-            <div class="wrc__poradatele">
-              <span>Pořádají</span>
-              {wrc.poradatele.map((p) => (
-                <a href={p.odkaz} target="_blank" rel="noopener" class:list={['wrc__partner', { 'wrc__partner--svetle': p.svetle }]}>
-                  <Image src={p.logo} alt={p.nazev} widths={[200, 400]} sizes="160px" />
-                </a>
-              ))}
-            </div>
-          </div>
-          <div class="wrc__program">
-            <h3>Master classy</h3>
-            <ul class="wrc__mc">
-              {wrc.masterclassy.map((m) => (
-                <li><span class="wrc__mc-cas">{m.cas}</span><span><strong>{m.nazev}</strong><small>{m.kdo}</small></span></li>
-              ))}
-            </ul>
-            <p class="wrc__pozn">{wrc.masterclassPozn}</p>
-            <h3>Vystavovatelé</h3>
-            <p class="wrc__vystavovatele">{wrc.vystavovatele.join(' · ')}</p>
-            <a class="wrc__web" href={wrc.web} target="_blank" rel="noopener">Vše o festivalu na wrc.rumrock.cz →</a>
-          </div>
-        </div>
-      </section>
-    )}
 
     <!-- ============ NÁPOJE ============ -->
     <section id="napoje" class="h-section" aria-labelledby="napoje-title">
@@ -375,6 +325,57 @@ import SnihPozadi from '../components/SnihPozadi.astro';
 
         <h3 class="program-label">Nejbližší akce</h3>
         <ul class="akce-list" id="akceList">
+        <!-- Winter Rum Club: velký promo blok mezi akcemi (úvod na něj jen odkazuje) -->
+        {ukazWrc && (
+          <li id="winter-rum-club" class="wrc" aria-labelledby="wrc-title" data-until={wrc.do}>
+            <Image src={wrc.foto} alt="" class="wrc__bg" widths={[800, 1400, 1800]} sizes="100vw" />
+            <div class="wrc__shade" aria-hidden="true"></div>
+            <div class="wrc__inner">
+              <div class="wrc__hlavni">
+                <div class="wrc__brand">
+                  <Image src={wrc.logo} alt="Winter Rum Club" class="wrc__logo" widths={[200, 400]} sizes="180px" />
+                  <div>
+                    <p class="wrc__rocnik">{wrc.rocnik} · u nás v Bouráku</p>
+                    <h2 class="wrc__nazev" id="wrc-title">{wrc.nazev} <span>2027</span></h2>
+                  </div>
+                </div>
+                <ul class="wrc__fakta">
+                  <li><b>Kdy</b>{wrc.datum}</li>
+                  <li><b>Čas</b>{wrc.cas}</li>
+                  <li><b>Vstupenka</b>{wrc.cena}<small>{wrc.cenaPozn}</small></li>
+                </ul>
+                <p class="wrc__popis">{wrc.popis}</p>
+                <div class="wrc__cta">
+                  <a class="btn btn--primary btn--lg" href={wrc.vstupenky} target="_blank" rel="noopener">Koupit vstupenku</a>
+                  <a class="wrc__qr" href={wrc.vstupenky} target="_blank" rel="noopener" aria-label="QR kód na vstupenky">
+                    <img src={url(wrc.qr)} alt="QR kód na vstupenky" width="110" height="110" loading="lazy" />
+                  </a>
+                  <p class="wrc__cta-text">Vstupenky online na Alkoholog.cz nebo přímo u nás na baru. Kapacita je omezená.</p>
+                </div>
+                <div class="wrc__poradatele">
+                  <span>Pořádají</span>
+                  {wrc.poradatele.map((p) => (
+                    <a href={p.odkaz} target="_blank" rel="noopener" class:list={['wrc__partner', { 'wrc__partner--svetle': p.svetle }]}>
+                      <Image src={p.logo} alt={p.nazev} widths={[200, 400]} sizes="160px" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div class="wrc__program">
+                <h3>Master classy</h3>
+                <ul class="wrc__mc">
+                  {wrc.masterclassy.map((m) => (
+                    <li><span class="wrc__mc-cas">{m.cas}</span><span><strong>{m.nazev}</strong><small>{m.kdo}</small></span></li>
+                  ))}
+                </ul>
+                <p class="wrc__pozn">{wrc.masterclassPozn}</p>
+                <h3>Vystavovatelé</h3>
+                <p class="wrc__vystavovatele">{wrc.vystavovatele.join(' · ')}</p>
+                <a class="wrc__web" href={wrc.web} target="_blank" rel="noopener">Vše o festivalu na wrc.rumrock.cz →</a>
+              </div>
+            </div>
+          </li>
+        )}
           {hlavniAkce && (
             <li class="akce-velka" data-until={hlavniAkce.until ?? hlavniAkce.date}>
               <a class="akce-velka__plakat" href={hlavniAkce.plakat!.src} data-zoom={hlavniAkce.plakat!.src} data-zoom-popis={hlavniAkce.title}>
