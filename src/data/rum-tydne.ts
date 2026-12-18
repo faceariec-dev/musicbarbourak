@@ -27,14 +27,14 @@ export const rumTydneText = {
 };
 
 const vyberSpecialnich: [nazev: string, naWebu?: string][] = [
-  ['Diplomatico'],
-  ['Kraken Black Spiced', 'Kraken'],
+  ['Appleton Estate 12 Rare Casks', 'Appleton Estate 12'],
+  ['Rhum J.M Terroir Volcanique'],
+  ['Santiago de Cuba Extra Añejo 11 yo', 'Santiago de Cuba 11 yo'],
   ['El General 15 yo'],
-  ['Don Papa'],
-  ['Flor de Caña Centenario 12 yo', 'Flor de Caña 12 yo'],
-  ['El Comandante Reserva Exclusiva'],
+  ['Opthimus 15 Cum Laude'],
+  ['Don Papa Masskara'],
   ['Ron Abuelo Añejo 12 Años', 'Ron Abuelo 12 Años'],
-  ['Legendario Elixir de Cuba 7 yo', 'Legendario 7 yo'],
+  ['Planteray Original Dark', 'Planteray Dark'],
 ];
 
 const rumy = napoje.find((c) => c.id === 'rum')?.items ?? [];
