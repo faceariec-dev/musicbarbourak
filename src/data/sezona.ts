@@ -1,11 +1,13 @@
-// Sezónní výzdoba webu. Po datu `do` se sama schová (skript ji odstraní, při dalším sestavení se už nevykreslí).
-// Vypnout hned: aktivni: false.
+// Sezónní výzdoba webu (girlanda, sníh, přání v úvodu, položky v pruhu).
+// Vypíná se ručně: aktivni: false. Konec podle data není nastavený.
 export const vanoce = {
   aktivni: true,
-  do: '2027-01-01', // poslední den, kdy je výzdoba vidět
-  prani: 'Veselé Vánoce a šťastný nový rok 2027',
-  stitek: 'Vánoce a Silvestr v Bouráku',
-  ticker: ['Veselé Vánoce', 'Šťastný nový rok 2027', 'Silvestr v Bouráku'],
+  // Přání v úvodu: do `do` (včetně) se ukazuje první, potom druhé. Přepíná se samo podle data.
+  prani: [
+    { text: 'Veselé Vánoce a šťastný nový rok 2027', ikona: '🎄', do: '2026-12-26' },
+    { text: 'Šťastný nový rok 2027', ikona: '🥂', od: '2026-12-27' },
+  ],
+  ticker: ['Veselé Vánoce a šťastný nový rok 2027', 'Vánoční a silvestrovská atmosféra v Bouráku'],
 };
 
-export const vanoceTed = (dnes: string) => vanoce.aktivni && dnes <= vanoce.do;
+export const vanoceTed = (_dnes?: string) => vanoce.aktivni;
