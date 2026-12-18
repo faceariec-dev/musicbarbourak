@@ -122,12 +122,15 @@
   font-weight: 600;
 }
 .listek-nav a:hover { border-color: var(--color-orange); color: #fff; }
+/* Lístek plyne ve sloupcích za sebou (jako noviny), bez prázdných míst vedle krátkých kategorií.
+   Dlouhá kategorie může pokračovat v dalším sloupci, nadpis ale nezůstane sám na konci sloupce. */
 .listek-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 12px 48px;
+  columns: 320px 3;
+  column-gap: 48px;
 }
-.listek-grid .napoje-category { break-inside: avoid; scroll-margin-top: calc(var(--header-height) + 16px); }
+.listek-grid .napoje-category { break-inside: auto; scroll-margin-top: calc(var(--header-height) + 16px); }
+.listek-grid .napoje-category__head { break-after: avoid; break-inside: avoid; }
+.listek-grid .napoje-row { break-inside: avoid; }
 .listek-group-title {
   font-size: 22px;
   margin: 40px 0 20px;
@@ -151,7 +154,7 @@
   .section-title, .napoje-category__title, .listek-group-title { color: #000 !important; }
   .napoje-row, .napoje-row span, .napoje-row__note { color: #000 !important; }
   .napoje-row__leader { border-color: #999 !important; }
-  .listek-grid { grid-template-columns: 1fr 1fr; gap: 6px 32px; }
+  .listek-grid { columns: 2; column-gap: 32px; }
   .reveal { opacity: 1 !important; transform: none !important; }
   @page { margin: 14mm; }
 }

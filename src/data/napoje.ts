@@ -309,6 +309,7 @@ export const napoje: Category[] = [
 type Odkaz = [kategorie: string, nazev: string, objem?: string, naWebu?: string];
 
 // Pořadí skupin = pořadí na webu; prvních `doporucujemeVlevo` skupin je v levém sloupci.
+// Oba sloupce ať mají zhruba stejně řádků (nadpis skupiny = 1 řádek), jinak vpravo zůstane mezera.
 const vyber: { title: string; polozky: Odkaz[] }[] = [
   {
     title: 'Míchané drinky',
@@ -357,7 +358,7 @@ const vyber: { title: string; polozky: Odkaz[] }[] = [
   },
 ];
 
-export const doporucujemeVlevo = 2;
+export const doporucujemeVlevo = 3;
 
 // Prémiové rumy jsou v sekci Rum týdne (src/data/rum-tydne.ts).
 

@@ -132,7 +132,7 @@ function initRumTydne() {
 
 function initAkceList() {
   const today = isoDen(new Date());
-  document.querySelectorAll<HTMLElement>('#akceList [data-until], #heroNews [data-until], #kvizSpecialy [data-until], .bar-novinka[data-until]').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('#akceList [data-until], #heroNews [data-until], #kvizSpecialy [data-until], .bar-novinka[data-until], #winter-rum-club[data-until]').forEach((el) => {
     if ((el.dataset.until ?? '') < today) el.remove();
   });
   // Odehrané koncerty do archivu
