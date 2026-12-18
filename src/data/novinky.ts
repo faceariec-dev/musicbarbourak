@@ -17,7 +17,7 @@ export interface Novinka {
 export const novinky: Novinka[] = [
   {
     nazev: 'Spritz menu',
-    popis: 'Aperol, Limoncello nebo Sarti Spritz za 135 Kč a Fernet Spritz za 95 Kč. Prosecco, led a soda, vyberte si svůj.',
+    popis: 'Aperol Spritz nebo Fernet Spritz. Prosecco, led a soda, vyberte si svůj.',
     foto: spritzFoto,
     od: '2026-12-11',
     do: '2027-01-31',

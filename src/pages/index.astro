@@ -7,7 +7,7 @@ import Hours from '../components/Hours.astro';
 import Polaroid from '../components/Polaroid.astro';
 import Ticker from '../components/Ticker.astro';
 import { site, tel, downloads } from '../data/site';
-import { napoje, doporucujeme, doporucujemeVlevo, kc } from '../data/napoje';
+import { napoje, doporucujeme, doporucujemeVlevo, kc, ukazatCeny } from '../data/napoje';
 import { signature } from '../data/specialni-drinky';
 import { terminy, pravidelne, colors } from '../data/akce';
 import { kviz } from '../data/kviz';
@@ -19,6 +19,7 @@ import { ilustrace, vecery, bar } from '../data/ilustrace';
 import { recenze, hodnoceni, odkazNaRecenzi } from '../data/recenze';
 import { url } from '../data/url';
 import { wrc } from '../data/winter-rum-club';
+import { vanoce, vanoceTed } from '../data/sezona';
 import barFoto from '../assets/foto/bar-counter.jpg';
 
 const today = new Date().toISOString().slice(0, 10);
@@ -71,10 +72,10 @@ const rumAkce = rumTydne
   .map((r) => { const v = rumyListek.find((i) => i.name === r.nazev); return { ...r, bezneCena: v?.price, objem: v?.volume }; });
 
 const ticker = [
+  ...(vanoceTed(today) ? vanoce.ticker : []),
   ...novinkyTed.map((n) => `Novinka: ${n.nazev}`),
   `${signature.name} · signature drink · ${kc(signature.price)}`,
   'Bohém na čepu',
-  'Radler grep',
   rumTed ? `Rum týdne: ${rumTed.nazev} · ${kc(rumTed.akcniCena)}` : 'Rum týdne za akční cenu',
   'Prémiové rumy, whisky a giny',
   'Úterý · Chytrý kvíz',
@@ -100,6 +101,7 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
       <div class="h-hero__shade" aria-hidden="true"></div>
       <div class="container h-hero__inner">
         <div class="h-hero__text">
+          {vanoceTed(today) && <p class="vanoce-stitek" data-sezona-do={vanoce.do}><span aria-hidden="true">🎄</span> {vanoce.prani}</p>}
           <p class="eyebrow eyebrow--light">Music bar · Praha – Chodov</p>
           <h1 class="h-hero__title"><span>Bohatý bar</span> <em>na Jižáku.</em></h1>
           <p class="h-hero__lead">Bohém na čepu, prémiové rumy, náš signature drink Bourák a obsluha, kvůli které se sem vracíte. K tomu kvízy, speciální akce a o víkendu disco 80ky & 90ky až do pěti do rána.</p>
@@ -246,8 +248,8 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
                       {cat.items.map((it) => (
                         <li>
                           <span class="menu-preview__nazev">{it.name}{it.volume && <small> {it.volume}</small>}{it.note === 'Novinka' && <span class="menu-preview__novinka">Novinka</span>}{it.note === 'Signature drink' && <span class="menu-preview__novinka menu-preview__signature">Signature</span>}</span>
-                          <span class="menu-preview__dots" aria-hidden="true"></span>
-                          <span class="menu-preview__price">{kc(it.price)}</span>
+                          {ukazatCeny && it.price != null && <span class="menu-preview__dots" aria-hidden="true"></span>}
+                          {ukazatCeny && it.price != null && <span class="menu-preview__price">{kc(it.price)}</span>}
                         </li>
                       ))}
                     </ul>
@@ -280,7 +282,7 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
                 {r.popis && <p>{r.popis}</p>}
                 <p class="rum-tydne__cena">
                   {kc(r.akcniCena)}{r.objem && <small> / {r.objem}</small>}
-                  {r.bezneCena && r.bezneCena > r.akcniCena && <s>{kc(r.bezneCena)}</s>}
+                  {ukazatCeny && r.bezneCena && r.bezneCena > r.akcniCena && <s>{kc(r.bezneCena)}</s>}
                 </p>
               </div>
             ))}
@@ -295,8 +297,8 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
               {specialniRumy.map((r) => (
                 <li>
                   <span>{r.name}{r.volume && <small> {r.volume}</small>}</span>
-                  <span class="menu-preview__dots" aria-hidden="true"></span>
-                  <span>{kc(r.price)}</span>
+                  {ukazatCeny && r.price != null && <span class="menu-preview__dots" aria-hidden="true"></span>}
+                  {ukazatCeny && r.price != null && <span>{kc(r.price)}</span>}
                 </li>
               ))}
             </ul>
