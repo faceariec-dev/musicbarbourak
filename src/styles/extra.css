@@ -649,16 +649,19 @@ body.zoom-otevreno { overflow: hidden; }
   background: #fff; opacity: var(--o); filter: blur(1px);
   animation: snih var(--d) linear var(--z) infinite;
 }
-.h-stromek {
-  position: absolute; z-index: -1; bottom: 0; left: 50%; width: clamp(150px, 15vw, 240px);
-  translate: 6% 0; pointer-events: none; filter: drop-shadow(0 0 24px rgba(255, 213, 74, .25));
-}
+.h-stromek { pointer-events: none; filter: drop-shadow(0 0 24px rgba(255, 213, 74, .25)); }
 .h-stromek svg { display: block; width: 100%; height: auto; }
 .h-stromek__koule { animation: koule 1.6s ease-in-out var(--z) infinite alternate; }
 .h-stromek__hvezda { animation: koule 2.2s ease-in-out infinite alternate; transform-origin: 128px 26px; }
 @keyframes koule { to { opacity: .45; } }
+/* bez novinek: stromek dole mezi textem a fotkami */
+.h-stromek--volny, .h-stromek--mobil { position: absolute; z-index: -1; bottom: 0; left: 50%; width: clamp(150px, 15vw, 240px); translate: 6% 0; }
+.h-stromek--mobil { display: none; }
+/* s novinkami: stromek stojí na kartě akce */
+.h-stromek--novinky { width: clamp(150px, 16vh, 210px); align-self: center; margin-bottom: -10px; }
 @media (max-width: 900px) {
-  .h-stromek { left: auto; right: 8px; translate: none; width: 120px; opacity: .55; }
+  .h-stromek--novinky { display: none; }
+  .h-stromek--volny, .h-stromek--mobil { display: block; left: auto; right: 12px; bottom: auto; top: 24px; translate: none; width: 120px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .h-snih { display: none; }

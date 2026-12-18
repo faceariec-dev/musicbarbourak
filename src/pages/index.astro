@@ -102,7 +102,7 @@ import SnihPozadi from '../components/SnihPozadi.astro';
       <Image src={ilustrace.barPolice} alt="" class="h-hero__bg" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
       <div class="h-hero__shade" aria-hidden="true"></div>
       {vanoceTed(today) && <SnihPozadi />}
-      {vanoceTed(today) && <Stromek />}
+      {vanoceTed(today) && <Stromek varianta={maNovinky ? 'mobil' : 'volny'} />}
       <div class="container h-hero__inner">
         <div class="h-hero__text">
           {vanoceTed(today) && vanoce.prani.filter((p) => (!p.do || p.do >= today)).map((p) => (
@@ -119,6 +119,7 @@ import SnihPozadi from '../components/SnihPozadi.astro';
         </div>
         {maNovinky && (
           <div class="hero-news" id="heroNews" aria-label="Nejbližší akce v Bouráku">
+            {vanoceTed(today) && <Stromek varianta="novinky" />}
             {heroAkce.map((ev, i) => (
               <a class:list={['hero-news__item', { 'hero-news__item--velka': ev === heroVidet[0] }]} href={jeKviz(ev) ? '#kviz' : ev.promo ?? '#program'} data-until={ev.until ?? ev.date} hidden={!heroVidet.includes(ev)}>
                 {ev.plakat && <Image src={ev.plakat} alt="" class="hero-news__img" widths={[200, 400]} sizes="160px" />}
