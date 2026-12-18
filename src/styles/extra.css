@@ -703,3 +703,11 @@ body.zoom-otevreno { overflow: hidden; }
   text-shadow: 0 0 14px rgba(255, 213, 74, .45);
 }
 @media (max-width: 640px) { .vanoce-stitek { white-space: normal; font-size: 26px; padding: 8px 16px 10px; gap: 8px; } }
+/* nápis bez rámečku, mírně zkosený */
+.vanoce-stitek {
+  border: 0; background: none; box-shadow: none; padding: 0; margin: 0 0 22px;
+  transform: rotate(-4deg); transform-origin: left center;
+  font-size: clamp(34px, 3.2vw, 50px);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .85), 0 0 22px rgba(255, 213, 74, .5);
+}
+@media (max-width: 640px) { .vanoce-stitek { padding: 0; font-size: 30px; transform: rotate(-3deg); } }
