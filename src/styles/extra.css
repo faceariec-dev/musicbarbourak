@@ -621,7 +621,7 @@ body.zoom-otevreno { overflow: hidden; }
 .snih { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
 .snih i {
   position: absolute; top: -12px; width: var(--s); height: var(--s); border-radius: 50%;
-  background: #fff; opacity: var(--o); filter: blur(.5px);
+  background: #fff; opacity: var(--o); filter: blur(var(--b, .5px)); box-shadow: 0 0 6px rgba(255, 255, 255, .6);
   animation: snih var(--d) linear var(--z) infinite;
 }
 @keyframes snih {
@@ -638,32 +638,26 @@ body.zoom-otevreno { overflow: hidden; }
   .girlanda { animation: none; }
 }
 @media (max-width: 640px) {
-  .snih i:nth-child(2n) { display: none; }
+  .snih i:nth-child(3n) { display: none; }
   .vanoce-stitek { font-size: 19px; }
 }
 
-/* Vánoce: sníh v pozadí úvodu a stromek s dárky */
+/* Vánoce: sníh v pozadí úvodu a hvězdy */
 .h-snih { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .h-snih i {
   position: absolute; top: -8px; width: var(--s); height: var(--s); border-radius: 50%;
   background: #fff; opacity: var(--o); filter: blur(1px);
   animation: snih var(--d) linear var(--z) infinite;
 }
-.h-stromek { pointer-events: none; filter: drop-shadow(0 0 24px rgba(255, 213, 74, .25)); }
-.h-stromek svg { display: block; width: 100%; height: auto; }
-.h-stromek__koule { animation: koule 1.6s ease-in-out var(--z) infinite alternate; }
-.h-stromek__hvezda { animation: koule 2.2s ease-in-out infinite alternate; transform-origin: 128px 26px; }
-@keyframes koule { to { opacity: .45; } }
-/* bez novinek: stromek dole mezi textem a fotkami */
-.h-stromek--volny, .h-stromek--mobil { position: absolute; z-index: -1; bottom: 0; left: 50%; width: clamp(150px, 15vw, 240px); translate: 6% 0; }
-.h-stromek--mobil { display: none; }
-/* s novinkami: stromek stojí na kartě akce */
-.h-stromek--novinky { width: clamp(150px, 16vh, 210px); align-self: center; margin-bottom: -10px; }
-@media (max-width: 900px) {
-  .h-stromek--novinky { display: none; }
-  .h-stromek--volny, .h-stromek--mobil { display: block; left: auto; right: 12px; bottom: auto; top: 24px; translate: none; width: 120px; }
+.h-hvezdy { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.h-hvezdy i {
+  position: absolute; width: var(--s); height: var(--s); opacity: .2;
+  background: radial-gradient(circle, #fff 0 12%, rgba(255, 236, 170, .55) 18%, transparent 60%);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  animation: hvezda var(--d) ease-in-out var(--z) infinite alternate;
 }
+@keyframes hvezda { to { opacity: 1; transform: scale(1.35) rotate(20deg); } }
 @media (prefers-reduced-motion: reduce) {
   .h-snih { display: none; }
-  .h-stromek__koule, .h-stromek__hvezda { animation: none; }
+  .h-hvezdy i { animation: none; opacity: .6; }
 }
