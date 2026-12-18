@@ -1,0 +1,13 @@
+---
+// Drobný sníh v pozadí úvodu (za textem a fotkami).
+const vlocky = Array.from({ length: 70 }, (_, i) => ({
+  x: (i * 29 + 3) % 100,
+  d: 12 + ((i * 7) % 12),
+  z: -((i * 11) % 23),
+  s: 2 + ((i * 5) % 4),
+  o: 0.25 + ((i * 3) % 5) / 10,
+}));
+---
+<div class="h-snih" aria-hidden="true">
+  {vlocky.map((v) => <i style={`left:${v.x}%;--d:${v.d}s;--z:${v.z}s;--s:${v.s}px;--o:${v.o}`}></i>)}
+</div>

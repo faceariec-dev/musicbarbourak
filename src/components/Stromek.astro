@@ -1,0 +1,36 @@
+---
+// Vánoční stromek s dárky do úvodu (jen když je zapnutá výzdoba).
+const koule = [
+  [100, 78, '#e8453c'], [84, 108, '#ffd54a'], [118, 118, '#3d8bfd'], [70, 150, '#ffd54a'],
+  [104, 158, '#e8453c'], [134, 164, '#ffd54a'], [60, 196, '#3d8bfd'], [92, 204, '#ffd54a'],
+  [126, 210, '#e8453c'], [150, 200, '#3d8bfd'],
+] as const;
+const { varianta = 'volny' } = Astro.props as { varianta?: 'volny' | 'novinky' };
+---
+<div class:list={['h-stromek', `h-stromek--${varianta}`]} aria-hidden="true">
+  <svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id={`stromek-g-${varianta}`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2f9e57" /><stop offset="1" stop-color="#145c32" />
+      </linearGradient>
+    </defs>
+    <ellipse cx="130" cy="288" rx="120" ry="10" fill="#fff" opacity=".85" />
+    <rect x="116" y="236" width="24" height="34" rx="3" fill="#6b3f22" />
+    <path d="M100 30 L150 100 L128 100 L170 160 L144 160 L188 228 L72 228 L116 160 L90 160 L132 100 L110 100 Z" transform="translate(-2 0)" fill={`url(#stromek-g-${varianta})`} />
+    <path d="M128 30 L178 100 L156 100 L198 160 L172 160 L216 232 L40 232 L84 160 L58 160 L100 100 L78 100 Z" fill={`url(#stromek-g-${varianta})`} />
+    <path d="M70 120 Q128 140 168 112 M62 180 Q130 200 196 170" stroke="#ffe08a" stroke-width="2.5" fill="none" opacity=".8" stroke-dasharray="2 6" stroke-linecap="round" />
+    {koule.map(([x, y, c], i) => <circle class="h-stromek__koule" cx={x + 28} cy={y} r="6.5" fill={c} style={`--z:${(i % 4) * 0.4}s`} />)}
+    <path class="h-stromek__hvezda" d="M128 6 l6.5 13.5 14.5 2 -10.5 10 2.5 14.5 -13 -7 -13 7 2.5 -14.5 -10.5 -10 14.5 -2 Z" fill="#ffd54a" />
+    <!-- dárky -->
+    <rect x="22" y="246" width="52" height="40" rx="3" fill="#e8453c" />
+    <rect x="44" y="246" width="8" height="40" fill="#ffd54a" /><rect x="22" y="262" width="52" height="8" fill="#ffd54a" />
+    <path d="M48 246 q-14 -16 -18 -4 q4 6 18 4 q14 -16 18 -4 q-4 6 -18 4" fill="none" stroke="#ffd54a" stroke-width="3" />
+    <rect x="160" y="254" width="44" height="32" rx="3" fill="#3d8bfd" />
+    <rect x="178" y="254" width="8" height="32" fill="#fff" /><rect x="160" y="266" width="44" height="7" fill="#fff" />
+    <path d="M182 254 q-12 -13 -15 -3 q3 5 15 3 q12 -13 15 -3 q-3 5 -15 3" fill="none" stroke="#fff" stroke-width="3" />
+    <rect x="200" y="264" width="40" height="22" rx="3" fill="#ffd54a" />
+    <rect x="216" y="264" width="7" height="22" fill="#e8453c" />
+    <rect x="80" y="266" width="34" height="20" rx="3" fill="#2f9e57" />
+    <rect x="94" y="266" width="6" height="20" fill="#e8453c" />
+  </svg>
+</div>
