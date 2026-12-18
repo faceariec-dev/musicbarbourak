@@ -2,6 +2,7 @@
 import { url } from '../data/url';
 import { jidlo } from '../data/napoje';
 import { site, tel } from '../data/site';
+import Vanoce from './Vanoce.astro';
 
 const home = url();
 const links = [
@@ -38,6 +39,7 @@ const listekLabel = jidlo.length ? 'Jídelní / Nápojový lístek' : 'Nápojov�
       <span id="hamburgerIcon" aria-hidden="true">☰</span>
     </button>
   </nav>
+  <Vanoce />
 
   <div class="mobile-menu" id="mobileMenu">
     {links.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}

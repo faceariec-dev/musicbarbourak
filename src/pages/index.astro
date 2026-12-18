@@ -18,6 +18,7 @@ import { galerie } from '../data/galerie';
 import { ilustrace, vecery, bar } from '../data/ilustrace';
 import { recenze, hodnoceni, odkazNaRecenzi } from '../data/recenze';
 import { url } from '../data/url';
+import { vanoce, vanoceTed } from '../data/sezona';
 import barFoto from '../assets/foto/bar-counter.jpg';
 
 const today = new Date().toISOString().slice(0, 10);
@@ -70,6 +71,7 @@ const rumAkce = rumTydne
   .map((r) => { const v = rumyListek.find((i) => i.name === r.nazev); return { ...r, bezneCena: v?.price, objem: v?.volume }; });
 
 const ticker = [
+  ...(vanoceTed(today) ? vanoce.ticker : []),
   ...novinkyTed.map((n) => `Novinka: ${n.nazev}`),
   `${signature.name} · signature drink · ${kc(signature.price)}`,
   'Bohém na čepu',
@@ -96,6 +98,7 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
       <div class="h-hero__shade" aria-hidden="true"></div>
       <div class="container h-hero__inner">
         <div class="h-hero__text">
+          {vanoceTed(today) && <p class="vanoce-stitek" data-sezona-do={vanoce.do}><span aria-hidden="true">🎄</span> {vanoce.prani}</p>}
           <p class="eyebrow eyebrow--light">Music bar · Praha – Chodov</p>
           <h1 class="h-hero__title"><span>Bohatý bar</span> <em>na Jižáku.</em></h1>
           <p class="h-hero__lead">Bohém na čepu, prémiové rumy, náš signature drink Bourák a obsluha, kvůli které se sem vracíte. K tomu kvízy, speciální akce a o víkendu disco 80ky & 90ky až do pěti do rána.</p>

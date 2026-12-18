@@ -354,6 +354,16 @@ function initZoom() {
   });
 }
 
+// Sezónní výzdoba zmizí po svém datu i bez nového sestavení webu
+function initSezona() {
+  const d = new Date();
+  const dnes = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  document.querySelectorAll<HTMLElement>('[data-sezona-do]').forEach((el) => {
+    if ((el.dataset.sezonaDo ?? '') < dnes) el.remove();
+  });
+}
+
+initSezona();
 initZoom();
 initMobileMenu();
 initActiveNav();
