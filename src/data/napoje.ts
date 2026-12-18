@@ -211,7 +211,6 @@ export const napoje: Category[] = [
     title: "Tequila a mezcal",
     icon: "🌵",
     items: [
-      { name: "Sierra Tequila Reposado", volume: "0,04 l" },
       { name: "Sierra Tropical Chilli", volume: "0,04 l" },
       { name: "Tres Alegres Compadres Reposado", volume: "0,04 l" },
       { name: "Teremana Reposado", volume: "0,04 l" },
@@ -233,7 +232,6 @@ export const napoje: Category[] = [
     icon: "🍑",
     items: [
       { name: "Bartida Slivovice", volume: "0,04 l" },
-      { name: "Hruškovice", volume: "0,04 l" },
       { name: "Baron Hildprandt Malina", volume: "0,04 l" },
       { name: "Baron Hildprandt Meruňka", volume: "0,04 l" },
       { name: "Baron Hildprandt Třešeň", volume: "0,04 l" },
@@ -332,7 +330,6 @@ export const napoje: Category[] = [
       { name: "Thomas Henry Cherry Blossom" },
       { name: "Fentimans Premium Indian Tonic Water" },
       { name: "Double Dutch Pink Grapefruit" },
-      { name: "Canada Dry Ginger Ale" },
     ],
   },
 ];
