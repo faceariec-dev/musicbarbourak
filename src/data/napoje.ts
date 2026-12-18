@@ -125,7 +125,7 @@ export const napoje: Category[] = [
       { name: "Puntacana Club Black Rum", volume: "0,04 l" },
       { name: "Puntacana Club Tesoro", volume: "0,04 l" },
       { name: "Puntacana Club XOX", volume: "0,04 l" },
-      { name: "Legendario", volume: "0,04 l" },
+      { name: "Legendario Ronssé", volume: "0,04 l", price: 85 },
       { name: "Flor de Caña Carbono Neutral", volume: "0,04 l" },
       { name: "English Harbour 5 yo", volume: "0,04 l" },
       { name: "Ron Abuelo Añejo 7 Años", volume: "0,04 l", price: 85 },
@@ -294,7 +294,6 @@ export const napoje: Category[] = [
       { name: "Baileys Original", volume: "0,04 l", price: 59 },
       { name: "Shanky's Whip", volume: "0,04 l" },
       { name: "Bombardino", volume: "0,04 l" },
-      { name: "Tatra Coffee (Karloff)", volume: "0,04 l" },
     ],
   },
   {
