@@ -98,7 +98,9 @@ const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'S
       <div class="h-hero__shade" aria-hidden="true"></div>
       <div class="container h-hero__inner">
         <div class="h-hero__text">
-          {vanoceTed(today) && <p class="vanoce-stitek" data-sezona-do={vanoce.do}><span aria-hidden="true">🎄</span> {vanoce.prani}</p>}
+          {vanoceTed(today) && vanoce.prani.filter((p) => (!p.do || p.do >= today)).map((p) => (
+            <p class="vanoce-stitek" data-sezona-od={p.od} data-sezona-do={p.do} hidden={!!p.od && p.od > today}><span aria-hidden="true">{p.ikona}</span> {p.text}</p>
+          ))}
           <p class="eyebrow eyebrow--light">Music bar · Praha – Chodov</p>
           <h1 class="h-hero__title"><span>Bohatý bar</span> <em>na Jižáku.</em></h1>
           <p class="h-hero__lead">Bohém na čepu, prémiové rumy, náš signature drink Bourák a obsluha, kvůli které se sem vracíte. K tomu kvízy, speciální akce a o víkendu disco 80ky & 90ky až do pěti do rána.</p>

@@ -358,8 +358,10 @@ function initZoom() {
 function initSezona() {
   const d = new Date();
   const dnes = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  document.querySelectorAll<HTMLElement>('[data-sezona-do]').forEach((el) => {
-    if ((el.dataset.sezonaDo ?? '') < dnes) el.remove();
+  document.querySelectorAll<HTMLElement>('[data-sezona-do], [data-sezona-od]').forEach((el) => {
+    const { sezonaOd, sezonaDo } = el.dataset;
+    if (sezonaDo && sezonaDo < dnes) el.remove();
+    else if (sezonaOd) el.hidden = sezonaOd > dnes;
   });
 }
 
