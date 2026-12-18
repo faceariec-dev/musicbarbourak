@@ -1,0 +1,19 @@
+---
+import { vanoce, vanoceTed } from '../data/sezona';
+const dnes = new Date().toISOString().slice(0, 10);
+const vlocky = Array.from({ length: 36 }, (_, i) => ({
+  x: (i * 37) % 100,
+  d: 9 + ((i * 7) % 9),
+  z: -((i * 13) % 17),
+  s: 4 + ((i * 5) % 7),
+  o: 0.35 + ((i * 3) % 6) / 10,
+}));
+---
+{vanoceTed(dnes) && (
+  <>
+    <div class="girlanda" data-sezona-do={vanoce.do} aria-hidden="true"></div>
+    <div class="snih" data-sezona-do={vanoce.do} aria-hidden="true">
+      {vlocky.map((v) => <i style={`left:${v.x}%;--d:${v.d}s;--z:${v.z}s;--s:${v.s}px;--o:${v.o}`}></i>)}
+    </div>
+  </>
+)}
