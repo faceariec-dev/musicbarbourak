@@ -690,3 +690,9 @@ body.zoom-otevreno { overflow: hidden; }
   .snih-ram__l, .snih-ram__p { width: 8px; }
 }
 @media print { .snih-ram, .snih, .girlanda { display: none; } }
+
+/* Světlejší a vzdušnější úvod: text čitelný díky stínu, ne tmavé vrstvě */
+.h-hero__title, .h-hero__lead, .h-hero .eyebrow { text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
+.h-hero__today { display: none !important; }
+.h-hvezdy i { opacity: .15; }
+.h-hero .eyebrow { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 14px rgba(0, 0, 0, .8); }

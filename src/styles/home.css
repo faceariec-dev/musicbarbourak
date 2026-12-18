@@ -114,14 +114,14 @@
 .h-hero__dolu:hover { background: var(--color-orange); border-color: var(--color-orange); color: #fff; }
 @keyframes hero-dolu { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .h-hero__dolu { animation: none; } }
-.h-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; z-index: -2; }
+.h-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; z-index: -2; filter: brightness(1.35) saturate(1.1); }
 .h-hero__shade {
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(14, 11, 10, .94) 0%, rgba(14, 11, 10, .78) 42%, rgba(14, 11, 10, .25) 75%, rgba(14, 11, 10, .35) 100%),
-    linear-gradient(0deg, rgba(14, 11, 10, .9) 0%, transparent 45%);
+    linear-gradient(90deg, rgba(14, 11, 10, .72) 0%, rgba(14, 11, 10, .45) 40%, rgba(14, 11, 10, 0) 70%),
+    linear-gradient(0deg, rgba(14, 11, 10, .6) 0%, transparent 35%);
 }
 .h-hero__inner {
   width: 100%;
