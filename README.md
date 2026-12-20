@@ -37,7 +37,7 @@ Nápojový lístek se dá vytisknout nebo uložit jako PDF přímo z prohlíže�
 | Reklama dodavatele, akce 2+1, „v pátek za 39 Kč“ | ne – platí krátce a rychle by zastarala | ano |
 | Soukromá akce se speciálním menu | ne – na webu je jen obecná nabídka „Oslavy a firemní akce“ | ne |
 
-Po změně je potřeba web nasadit (viz Nasazení na FORPSI).
+Po změně ve výchozí větvi se web na https://www.barbourak.cz nasadí sám (workflow `Deploy www.barbourak.cz`, jde spustit i ručně přes Actions → Run workflow).
 
 ## Rezervace
 
