@@ -114,7 +114,7 @@
 .h-hero__dolu:hover { background: var(--color-orange); border-color: var(--color-orange); color: #fff; }
 @keyframes hero-dolu { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .h-hero__dolu { animation: none; } }
-.h-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; z-index: -2; filter: brightness(1.35) saturate(1.1); }
+.h-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 57% 85%; z-index: -2; }
 .h-hero__shade {
   position: absolute;
   inset: 0;

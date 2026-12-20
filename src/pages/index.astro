@@ -21,6 +21,7 @@ import { url } from '../data/url';
 import { wrc } from '../data/winter-rum-club';
 import { vanoce, vanoceTed } from '../data/sezona';
 import barFoto from '../assets/foto/bar-counter.jpg';
+import barInterier from '../assets/foto/bar-interier.jpg';
 
 const today = new Date().toISOString().slice(0, 10);
 // Speciální kvízy (tag KVÍZ) mají místo v sekci Chytrý kvíz; Program a úvod patří koncertům a jiným akcím.
@@ -99,7 +100,7 @@ import HvezdyPozadi from '../components/HvezdyPozadi.astro';
   <main id="main">
     <!-- ============ HERO ============ -->
     <section id="uvod" class:list={['h-hero', { 'h-hero--novinky': maNovinky }]} aria-label="Úvod">
-      <Image src={ilustrace.barPolice} alt="" class="h-hero__bg" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <Image src={barInterier} alt="Bar Bouráku: červené stěny, police s lahvemi a pult Captain Morgan" class="h-hero__bg" widths={[800, 1122]} sizes="100vw" loading="eager" fetchpriority="high" />
       <div class="h-hero__shade" aria-hidden="true"></div>
       {vanoceTed(today) && <HvezdyPozadi />}
       <div class="container h-hero__inner">
