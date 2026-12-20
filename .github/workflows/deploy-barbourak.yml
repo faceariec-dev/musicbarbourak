@@ -47,11 +47,13 @@ jobs:
         if: steps.check.outputs.ready == 'true'
 
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.ready == 'true'
         with:
           node-version: 22
           cache: npm
 
       - name: Zjistit adresu webu
+        if: steps.check.outputs.ready == 'true'
         id: site
         env:
           SITE: ${{ vars.BOURAK_SITE || 'https://www.barbourak.cz' }}
@@ -66,12 +68,15 @@ jobs:
           echo "Web: ${SITE%/}$BASE"
 
       - run: npm ci
+        if: steps.check.outputs.ready == 'true'
       - run: npm run build
+        if: steps.check.outputs.ready == 'true'
         env:
           SITE: ${{ steps.site.outputs.site }}
           BASE: ${{ steps.site.outputs.base }}
 
       - name: Opravit cestu ke stránce 404 v .htaccess
+        if: steps.check.outputs.ready == 'true'
         env:
           BASE: ${{ steps.site.outputs.base }}
         run: |
@@ -81,9 +86,11 @@ jobs:
           fi
 
       - name: Nainstalovat lftp
+        if: steps.check.outputs.ready == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
       - name: Nahrát web
+        if: steps.check.outputs.ready == 'true'
         env:
           PROTOCOL: ${{ vars.BOURAK_PROTOCOL }}
           HOST: ${{ secrets.BOURAK_HOST }}
