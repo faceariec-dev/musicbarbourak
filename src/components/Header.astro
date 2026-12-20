@@ -4,17 +4,17 @@ import { jidlo } from '../data/napoje';
 import { site, tel } from '../data/site';
 
 const home = url();
-const links = [
-  // Pořadí odpovídá blokům na úvodní stránce (Rum týdne a recenze vedou z bloku Bar).
-  ['napoje', 'Bar'],
-  ['kviz', 'Kvíz'],
-  ['program', 'Program'],
-  ['zazitky', 'Večery'],
-  ['galerie', 'Nástěnka'],
-  ['akce-na-miru', 'Oslavy'],
-  ['kontakt', 'Kontakt'],
+const listekUrl = url('napojovy-listek/');
+const naListku = Astro.url.pathname.startsWith(listekUrl);
+// Krátké hlavní menu jako u jiných podniků. Ostatní bloky (Rum týdne, recenze,
+// Večery, Nástěnka) jsou dostupné z obsahu stránky a z patičky.
+const links: [string, string, boolean][] = [
+  [listekUrl, jidlo.length ? 'Jídlo a pití' : 'Nápoje', naListku],
+  [`${home}#kviz`, 'Kvíz', false],
+  [`${home}#program`, 'Program', false],
+  [`${home}#akce-na-miru`, 'Oslavy', false],
+  [`${home}#kontakt`, 'Kontakt', false],
 ];
-const listekLabel = jidlo.length ? 'Jídelní / Nápojový lístek' : 'Nápojový lístek';
 ---
 <div class="infobar" id="infobar">
   <div class="infobar__inner">
@@ -29,11 +29,10 @@ const listekLabel = jidlo.length ? 'Jídelní / Nápojový lístek' : 'Nápojov�
     </a>
 
     <ul class="nav__links">
-      {links.map(([id, label]) => <li><a href={`${home}#${id}`}>{label}</a></li>)}
+      {links.map(([href, label, current]) => <li><a href={href} class={current ? 'is-active' : undefined} aria-current={current ? 'page' : undefined}>{label}</a></li>)}
     </ul>
 
     <div class="nav__actions">
-      <a href={url('napojovy-listek/')} class="btn btn--ghost btn--sm">{listekLabel}</a>
       <a href={`${home}#rezervace`} class="btn btn--primary btn--sm">Rezervace</a>
     </div>
 
@@ -43,8 +42,7 @@ const listekLabel = jidlo.length ? 'Jídelní / Nápojový lístek' : 'Nápojov�
   </nav>
 
   <div class="mobile-menu" id="mobileMenu">
-    {links.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}
-    <a href={url('napojovy-listek/')}>{listekLabel}</a>
+    {links.map(([href, label, current]) => <a href={href} aria-current={current ? 'page' : undefined}>{label}</a>)}
     <div class="mobile-menu__actions">
       <a href={`${home}#rezervace`} class="btn btn--primary btn--block">Rezervace</a>
       <a href={tel(site.phone)} class="btn btn--outline btn--block">Zavolat {site.phone}</a>
