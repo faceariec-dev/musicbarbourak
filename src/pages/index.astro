@@ -88,7 +88,7 @@ const ticker = [
 ].filter((t, i, all) => all.indexOf(t) === i)
 
 const typyAkci = ['Stůl na večer', 'Narozeninová oslava', 'Firemní akce', 'Soukromá párty', 'Jiné'];
-import SnihPozadi from '../components/SnihPozadi.astro';
+import HvezdyPozadi from '../components/HvezdyPozadi.astro';
 ---
 <Base
   title="Music Bar Bourák – bohatý bar na Chodově | Praha"
@@ -101,7 +101,7 @@ import SnihPozadi from '../components/SnihPozadi.astro';
     <section id="uvod" class:list={['h-hero', { 'h-hero--novinky': maNovinky }]} aria-label="Úvod">
       <Image src={ilustrace.barPolice} alt="" class="h-hero__bg" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
       <div class="h-hero__shade" aria-hidden="true"></div>
-      {vanoceTed(today) && <SnihPozadi />}
+      {vanoceTed(today) && <HvezdyPozadi />}
       <div class="container h-hero__inner">
         <div class="h-hero__text">
           {vanoceTed(today) && vanoce.ukazatPrani && vanoce.prani.filter((p) => (!p.do || p.do >= today)).map((p) => (

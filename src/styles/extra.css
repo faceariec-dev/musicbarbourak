@@ -618,15 +618,6 @@ body.zoom-otevreno { overflow: hidden; }
   animation: girlanda 2.4s steps(2) infinite;
 }
 @keyframes girlanda { 50% { filter: brightness(.55) saturate(.8); } }
-.snih { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
-.snih i {
-  position: absolute; top: -12px; width: var(--s); height: var(--s); border-radius: 50%;
-  background: #fff; opacity: var(--o); filter: blur(var(--b, .5px)); box-shadow: 0 0 6px rgba(255, 255, 255, .6);
-  animation: snih var(--d) linear var(--z) infinite;
-}
-@keyframes snih {
-  to { transform: translate3d(40px, 105vh, 0); }
-}
 .vanoce-stitek[hidden] { display: none; }
 .vanoce-stitek {
   display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 7px 14px;
@@ -634,21 +625,13 @@ body.zoom-otevreno { overflow: hidden; }
   color: #ffe08a; font-family: 'Caveat', cursive; font-weight: 700; font-size: 22px; line-height: 1.1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .snih { display: none; }
   .girlanda { animation: none; }
 }
 @media (max-width: 640px) {
-  .snih i:nth-child(3n) { display: none; }
   .vanoce-stitek { font-size: 19px; }
 }
 
-/* Vánoce: sníh v pozadí úvodu a hvězdy */
-.h-snih { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.h-snih i {
-  position: absolute; top: -8px; width: var(--s); height: var(--s); border-radius: 50%;
-  background: #fff; opacity: var(--o); filter: blur(1px);
-  animation: snih var(--d) linear var(--z) infinite;
-}
+/* Vánoce: hvězdy v pozadí úvodu */
 .h-hvezdy { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .h-hvezdy i {
   position: absolute; width: var(--s); height: var(--s); opacity: .2;
@@ -658,7 +641,6 @@ body.zoom-otevreno { overflow: hidden; }
 }
 @keyframes hvezda { to { opacity: 1; transform: scale(1.35) rotate(20deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .h-snih { display: none; }
   .h-hvezdy i { animation: none; opacity: .6; }
 }
 
@@ -689,7 +671,7 @@ body.zoom-otevreno { overflow: hidden; }
   .snih-ram__dole { height: 22px; background-size: 40px 22px, 40px 20px, 100% 6px; }
   .snih-ram__l, .snih-ram__p { width: 8px; }
 }
-@media print { .snih-ram, .snih, .girlanda { display: none; } }
+@media print { .snih-ram, .girlanda { display: none; } }
 
 /* Světlejší a vzdušnější úvod: text čitelný díky stínu, ne tmavé vrstvě */
 .h-hero__title, .h-hero__lead, .h-hero .eyebrow { text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
