@@ -221,6 +221,71 @@ import HvezdyPozadi from '../components/HvezdyPozadi.astro';
       </div>
     </section>
 
+    <!-- ============ KVÍZ ============ -->
+    <section id="kviz" class="h-section h-section--dark h-kviz" aria-labelledby="kviz-title">
+      <div class="container h-split">
+        <div class="h-split__text">
+          <p class="eyebrow">{kviz.kdy}{kviz.zacatek && ` od ${kviz.zacatek}`}</p>
+          <h2 class="h-kviz__logo" id="kviz-title"><Image src={kviz.logo} alt={kviz.nazev} widths={[300, 600]} sizes="300px" /></h2>
+          <p class="h-kviz__motto">„{kviz.motto}“</p>
+          <p class="h-lead h-lead--light">{kviz.popis}</p>
+          <ol class="steps">
+            {kviz.kroky.map((k) => (
+              <li><strong>{k.nadpis}</strong><span>{k.text}</span></li>
+            ))}
+          </ol>
+          <div class="kviz-prihlaska">
+            <a href={kviz.prihlaska} class="kviz-prihlaska__qr" target="_blank" rel="noopener" aria-label="QR kód: přihláška týmu na chytrykviz.cz">
+              <img src={url(kviz.qr)} alt="QR kód na přihlášku týmu" width="150" height="150" loading="lazy" />
+            </a>
+            <div class="kviz-prihlaska__text">
+              <strong>Naskenujte a přihlaste tým</strong>
+              <span>QR kód vede na stránku Bouráku na chytrykviz.cz se všemi termíny úterních kvízů i speciálů.</span>
+              <a href={kviz.prihlaska} class="btn btn--primary" target="_blank" rel="noopener">Přihlásit tým na chytrykviz.cz</a>
+            </div>
+          </div>
+        </div>
+        <div class="h-kviz__collage" aria-hidden="true">
+          <Polaroid src={kviz.plakat} alt="" caption="Přihlas tým přes QR" tilt={4} width={300} />
+          <Polaroid src={kviz.atmosfera} alt="" caption="Úterý = přemýšlení" tilt={-5} width={240} />
+        </div>
+        <div class="kviz-specialy" id="kvizSpecialy">
+          <h3 class="kviz-specialy__nadpis">Máme pro vás speciály</h3>
+          <p class="kviz-specialy__lead">{kviz.specialni} <a href={kviz.specialniOdkaz} target="_blank" rel="noopener">kvizovespecialy.cz</a>.</p>
+          <ul class="kviz-specialy__list">
+            {kvizySpecialy.map((ev) => (
+              <li class="kviz-special" data-until={ev.until ?? ev.date}>
+                {ev.plakat && (
+                  <a class="kviz-special__plakat" href={ev.plakat.src} data-zoom={ev.plakat.src} data-zoom-popis={ev.title}>
+                    <Image src={ev.plakat} alt={`Plakát: ${ev.title}`} widths={[200, 400]} sizes="120px" />
+                  </a>
+                )}
+                <div class="kviz-special__text">
+                  <time class="kviz-special__datum" datetime={ev.date} data-akce-datum={ev.date} data-nazev={ev.title} data-cas={ev.time}><span data-kdy={ev.date} class="kviz-special__kdy" hidden></span>{datumDlouze(ev.date)}{ev.time && ` · od ${ev.time}`}</time>
+                  <strong class="kviz-special__nazev">{ev.title.replace(/^Chytrý kvíz:\s*/i, '')}</strong>
+                  {ev.odkaz && <a class="btn btn--primary btn--sm" href={ev.odkaz} target="_blank" rel="noopener">{ev.odkazText ?? 'Přihlásit tým'}</a>}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div class="kviz-probehle" id="kvizProbehle" hidden={!probehleKvizy.some((k) => k.po < today)}>
+            <h4 class="kviz-probehle__nadpis">Už u nás proběhly</h4>
+            <ul class="kviz-probehle__list">
+              {probehleKvizy.map((k) => (
+                <li data-po={k.po} hidden={k.po >= today}>
+                  <a href={k.plakat.src} data-zoom={k.plakat.src} data-zoom-popis={k.title}>
+                    <Image src={k.plakat} alt={`Plakát: ${k.title}`} widths={[200, 400]} sizes="150px" />
+                  </a>
+                  <span class="kviz-probehle__kdy">{k.kdy}</span>
+                  <strong>{k.title}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ RUM TÝDNE ============ -->
     <section id="rum-tydne" class="h-section rum-tydne" aria-labelledby="rum-tydne-title">
       <div class="container h-split">
@@ -477,71 +542,6 @@ import HvezdyPozadi from '../components/HvezdyPozadi.astro';
           ))}
         </ul>
         <p class="vecery__note">Ilustrační fotografie. Skutečné fotky z Bouráku najdete na <a href="#galerie">nástěnce</a>.</p>
-      </div>
-    </section>
-
-    <!-- ============ KVÍZ ============ -->
-    <section id="kviz" class="h-section h-section--dark h-kviz" aria-labelledby="kviz-title">
-      <div class="container h-split">
-        <div class="h-split__text">
-          <p class="eyebrow">{kviz.kdy}{kviz.zacatek && ` od ${kviz.zacatek}`}</p>
-          <h2 class="h-kviz__logo" id="kviz-title"><Image src={kviz.logo} alt={kviz.nazev} widths={[300, 600]} sizes="300px" /></h2>
-          <p class="h-kviz__motto">„{kviz.motto}“</p>
-          <p class="h-lead h-lead--light">{kviz.popis}</p>
-          <ol class="steps">
-            {kviz.kroky.map((k) => (
-              <li><strong>{k.nadpis}</strong><span>{k.text}</span></li>
-            ))}
-          </ol>
-          <div class="kviz-prihlaska">
-            <a href={kviz.prihlaska} class="kviz-prihlaska__qr" target="_blank" rel="noopener" aria-label="QR kód: přihláška týmu na chytrykviz.cz">
-              <img src={url(kviz.qr)} alt="QR kód na přihlášku týmu" width="150" height="150" loading="lazy" />
-            </a>
-            <div class="kviz-prihlaska__text">
-              <strong>Naskenujte a přihlaste tým</strong>
-              <span>QR kód vede na stránku Bouráku na chytrykviz.cz se všemi termíny úterních kvízů i speciálů.</span>
-              <a href={kviz.prihlaska} class="btn btn--primary" target="_blank" rel="noopener">Přihlásit tým na chytrykviz.cz</a>
-            </div>
-          </div>
-        </div>
-        <div class="h-kviz__collage" aria-hidden="true">
-          <Polaroid src={kviz.plakat} alt="" caption="Přihlas tým přes QR" tilt={4} width={300} />
-          <Polaroid src={kviz.atmosfera} alt="" caption="Úterý = přemýšlení" tilt={-5} width={240} />
-        </div>
-        <div class="kviz-specialy" id="kvizSpecialy">
-          <h3 class="kviz-specialy__nadpis">Máme pro vás speciály</h3>
-          <p class="kviz-specialy__lead">{kviz.specialni} <a href={kviz.specialniOdkaz} target="_blank" rel="noopener">kvizovespecialy.cz</a>.</p>
-          <ul class="kviz-specialy__list">
-            {kvizySpecialy.map((ev) => (
-              <li class="kviz-special" data-until={ev.until ?? ev.date}>
-                {ev.plakat && (
-                  <a class="kviz-special__plakat" href={ev.plakat.src} data-zoom={ev.plakat.src} data-zoom-popis={ev.title}>
-                    <Image src={ev.plakat} alt={`Plakát: ${ev.title}`} widths={[200, 400]} sizes="120px" />
-                  </a>
-                )}
-                <div class="kviz-special__text">
-                  <time class="kviz-special__datum" datetime={ev.date} data-akce-datum={ev.date} data-nazev={ev.title} data-cas={ev.time}><span data-kdy={ev.date} class="kviz-special__kdy" hidden></span>{datumDlouze(ev.date)}{ev.time && ` · od ${ev.time}`}</time>
-                  <strong class="kviz-special__nazev">{ev.title.replace(/^Chytrý kvíz:\s*/i, '')}</strong>
-                  {ev.odkaz && <a class="btn btn--primary btn--sm" href={ev.odkaz} target="_blank" rel="noopener">{ev.odkazText ?? 'Přihlásit tým'}</a>}
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div class="kviz-probehle" id="kvizProbehle" hidden={!probehleKvizy.some((k) => k.po < today)}>
-            <h4 class="kviz-probehle__nadpis">Už u nás proběhly</h4>
-            <ul class="kviz-probehle__list">
-              {probehleKvizy.map((k) => (
-                <li data-po={k.po} hidden={k.po >= today}>
-                  <a href={k.plakat.src} data-zoom={k.plakat.src} data-zoom-popis={k.title}>
-                    <Image src={k.plakat} alt={`Plakát: ${k.title}`} widths={[200, 400]} sizes="150px" />
-                  </a>
-                  <span class="kviz-probehle__kdy">{k.kdy}</span>
-                  <strong>{k.title}</strong>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
 
