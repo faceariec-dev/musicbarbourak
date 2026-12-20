@@ -1,0 +1,13 @@
+---
+// Blikající hvězdy v pozadí úvodu (za textem a fotkami).
+const hvezdy = Array.from({ length: 10 }, (_, i) => ({
+  x: (i * 37 + 11) % 100,
+  y: (i * 23 + 5) % 70,
+  s: 6 + ((i * 7) % 4) * 4,
+  z: -((i * 0.7) % 4).toFixed(1),
+  d: 2.5 + (i % 4),
+}));
+---
+<div class="h-hvezdy" aria-hidden="true">
+  {hvezdy.map((h) => <i style={`left:${h.x}%;top:${h.y}%;--s:${h.s}px;--z:${h.z}s;--d:${h.d}s`}></i>)}
+</div>

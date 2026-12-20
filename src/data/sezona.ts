@@ -1,4 +1,4 @@
-// Sezónní výzdoba webu (girlanda, sníh, přání v úvodu, položky v pruhu).
+// Sezónní výzdoba webu (girlanda, hvězdy, přání v úvodu, položky v pruhu).
 // Vypíná se ručně: aktivni: false. Konec podle data není nastavený.
 export const vanoce = {
   aktivni: true,
