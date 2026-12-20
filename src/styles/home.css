@@ -611,3 +611,16 @@
 .akce-list .wrc { grid-column: 1 / -1; border-radius: 14px; padding: clamp(24px, 4vw, 48px); scroll-margin-top: calc(var(--header-height) + 16px); }
 .akce-list .wrc .wrc__nazev { font-size: clamp(38px, 5vw, 72px); }
 .akce-list .wrc .wrc__inner { gap: 36px; }
+
+/* ============ Tlačítko „Zpět nahoru“ ============ */
+.to-top {
+  position: fixed; right: clamp(14px, 2.5vw, 28px); bottom: clamp(14px, 2.5vw, 28px); z-index: 90;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--color-orange); color: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity .2s, transform .2s, visibility .2s, background .15s;
+}
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover, .to-top:focus-visible { background: var(--color-orange-dark); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+@media print { .to-top { display: none !important; } }

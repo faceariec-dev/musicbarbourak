@@ -25,7 +25,7 @@ function initMobileMenu() {
 
 function initActiveNav() {
   const sections = [...document.querySelectorAll<HTMLElement>('main section[id]')];
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav__links a, .mobile-menu a')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav__links a, .mobile-menu a')].filter((l) => l.hash);
   if (!sections.length || !links.length || !('IntersectionObserver' in window)) return;
 
   const observer = new IntersectionObserver(
@@ -365,7 +365,24 @@ function initSezona() {
   });
 }
 
+// Tlačítko „Zpět nahoru“ vpravo dole: objeví se po odrolování o dvě obrazovky
+function initToTop() {
+  const btn = document.getElementById('toTop');
+  if (!btn) return;
+  btn.hidden = false;
+  const update = () => btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 1.5);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    history.replaceState(null, '', location.pathname + location.search);
+  });
+}
+
 initSezona();
+initToTop();
 initZoom();
 initMobileMenu();
 initActiveNav();

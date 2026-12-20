@@ -79,9 +79,12 @@ const schema = {
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <slot name="head" />
 </head>
-<body class={bodyClass}>
+<body class={bodyClass} id="top">
   <a class="skip-link" href="#main">Přeskočit na obsah</a>
   <slot />
+  <a href="#top" class="to-top" id="toTop" aria-label="Zpět nahoru" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
   <script>
     import '../scripts/main.ts';
   </script>
