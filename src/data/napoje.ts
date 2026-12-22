@@ -67,7 +67,7 @@ export const napoje: Category[] = [
       { name: "Black Fox & Energy" },
       { name: "Blue Bitch", price: 75 },
       { name: "Blue Lagoon", price: 115 },
-      { name: "Bourák", price: 55, note: "Signature drink" },
+      { name: "Bourák", price: 60, note: "Signature drink" },
       { name: "Caipirinha", price: 95 },
       { name: "Caipiroska" },
       { name: "Chupito" },
