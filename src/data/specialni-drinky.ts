@@ -46,7 +46,7 @@ export const signature = {
   foto: shotyFoto, // skutečná fotka z baru
   tagline: 'Signature drink podniku',
   popis: 'Náš vlastní drink, který jinde nedostanete. Nejlíp chutná po tácech s celou partou.',
-  price: 55, // stejná cena jako v lístku (napoje.ts, Míchané nápoje)
+  price: 60, // stejná cena jako v lístku (napoje.ts, Míchané nápoje)
 };
 
 export const drinky: Drink[] = [
