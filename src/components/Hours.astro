@@ -1,8 +1,21 @@
 ---
-import { hours } from '../data/site';
+import { hours, zavreno } from '../data/site';
+// 24.–26. 12. (stejný měsíc), 30. 12.–2. 1. (různé měsíce), 24. 12. (jeden den)
+const rozsah = (od: string, doDne: string) => {
+  const [, m1, d1] = od.split('-').map(Number);
+  const [, m2, d2] = doDne.split('-').map(Number);
+  if (od === doDne) return `${d1}. ${m1}.`;
+  return m1 === m2 ? `${d1}.–${d2}. ${m2}.` : `${d1}. ${m1}.–${d2}. ${m2}.`;
+};
+const today = new Date().toLocaleDateString('sv-SE');
 const fmt = (open: [string, string][]) =>
   open.length ? open.map(([a, b]) => `${a.replace(/^0/, '')} – ${b.replace(/^0/, '')}`).join(', ') : 'zavřeno';
 ---
+{zavreno.filter((z) => z.do >= today).map((z) => (
+  <p class="hours-zavreno" data-zavreno-od={z.od} data-zavreno-do={z.do} data-duvod={z.duvod}>
+    <strong>{`${z.duvod} ${rozsah(z.od, z.do)}:`}</strong> zavřeno
+  </p>
+))}
 <div class="hours-list">
   {hours.map((h, i) => (
     <div class="hours-list__row" data-day={(i + 1) % 7}>

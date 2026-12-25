@@ -35,6 +35,12 @@ export const hours: { day: string; schema: string; open: [string, string][] }[] 
   { day: 'Neděle', schema: 'Sunday', open: [] },
 ];
 
+// Mimořádně zavřeno (svátky, dovolená). Data ve formátu RRRR-MM-DD, `do` včetně.
+// Upozornění se ukáže u otevírací doby a v horní liště, po skončení samo zmizí.
+export const zavreno: { od: string; do: string; duvod: string }[] = [
+  { od: '2026-12-24', do: '2026-12-26', duvod: 'Vánoční svátky' },
+];
+
 // Soubory ke stažení (PDF). Soubor nahrajte do public/pdf/ a přidejte řádek, např.
 // { title: 'Jídelní lístek', file: 'pdf/jidelni-listek.pdf' },
 export const downloads: { title: string; file: string }[] = [];

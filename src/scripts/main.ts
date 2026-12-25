@@ -211,15 +211,22 @@ function initOpeningHours() {
   const zitraAkce = akce.filter((t) => t.dataset.akceDatum === zitra).map(popis);
   const zitraText = zitraAkce.length ? `Zítra: ${zitraAkce.join(', ')}` : '';
 
+  // Mimořádné zavření (svátky): skončená upozornění schovat, dnešní přebíjí běžnou otevírací dobu
+  const vyjimky = [...document.querySelectorAll<HTMLElement>('[data-zavreno-od]')];
+  vyjimky.forEach((el) => { if ((el.dataset.zavrenoDo ?? '') < dnes) el.remove(); });
+  const dnesZavreno = vyjimky.find((el) => (el.dataset.zavrenoOd ?? '') <= dnes && dnes <= (el.dataset.zavrenoDo ?? ''));
+  if (dnesZavreno && todayRow?.lastElementChild) todayRow.lastElementChild.textContent = 'zavřeno';
+
   if (!todayRow) return;
   const text = todayRow.lastElementChild?.textContent ?? '';
-  const closed = text === 'zavřeno' && dnesAkce.length === 0;
+  const closed = !!dnesZavreno || (text === 'zavřeno' && dnesAkce.length === 0);
+  const duvod = dnesZavreno?.dataset.duvod ? ` (${dnesZavreno.dataset.duvod})` : '';
   const program = [...pravidelne.map((el) => el.querySelector('.tydne__nazev')?.textContent), ...dnesAkce].filter(Boolean).join(', ');
 
   const out = document.getElementById('openToday');
   if (out) {
     const dnesText = closed
-      ? 'Dnes máme <strong>zavřeno</strong>.'
+      ? `Dnes máme <strong>zavřeno</strong>${duvod}.`
       : text === 'zavřeno'
         ? `Dnes: <strong>${program}</strong>`
         : `Dnes otevřeno: <strong class="is-open">${text}</strong>${program ? ` · <strong>${program}</strong>` : ''}`;
@@ -229,7 +236,7 @@ function initOpeningHours() {
   const bar = document.getElementById('infobarToday');
   if (bar) {
     const dnesText = closed
-      ? 'Dnes máme zavřeno'
+      ? `Dnes máme zavřeno${duvod}`
       : text === 'zavřeno'
         ? `Dnes: <strong>${program}</strong>`
         : `Dnes otevřeno <strong>${text}</strong>${program ? ` · ${program}` : ''}`;
