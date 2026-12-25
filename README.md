@@ -22,6 +22,7 @@ npm run preview    # náhled sestaveného webu
 | **Rum týdne** | `src/data/rum-tydne.ts` – řádek s názvem rumu (podle lístku), akční cenou a daty `od`/`do`; seznam speciálních rumů tamtéž |
 | **QR kódy** | SVG soubory v `public/qr/` (přihláška na Chytrý kvíz, u akce pole `qr: 'qr/nazev.svg'`). Nový QR kód: libovolný generátor, uložit jako SVG nebo PNG do `public/qr/` |
 | **Kontakty, otevírací doba, Facebook/Instagram** | `src/data/site.ts` |
+| **Mimořádně zavřeno** (svátky, dovolená) | `zavreno` v `src/data/site.ts` – řádek s daty `od`/`do` a důvodem, upozornění se samo ukáže u otevírací doby a v horní liště a po skončení zmizí |
 | **PDF ke stažení** | soubor do `public/pdf/`, řádek do `downloads` v `src/data/site.ts` – odkaz se objeví v kontaktech, v patičce a u lístku |
 | **Prostory a služby** | `src/data/prostory.ts` |
 | **Vzhled** | `src/styles/style.css` (původní design), `src/styles/extra.css` (doplňky) |

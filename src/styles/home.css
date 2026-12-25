@@ -624,3 +624,7 @@
 .to-top:hover, .to-top:focus-visible { background: var(--color-orange-dark); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 @media print { .to-top { display: none !important; } }
+
+/* Mimořádně zavřeno (svátky) u otevírací doby */
+.hours-zavreno { margin: 0 0 12px; padding: 10px 14px; border-left: 3px solid var(--color-orange); background: rgba(219, 74, 31, .14); color: #fff; font-size: 15px; border-radius: 0 6px 6px 0; }
+.hours-zavreno strong { color: #fff; }
